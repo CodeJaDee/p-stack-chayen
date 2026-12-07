@@ -26,7 +26,7 @@ Requests that fit:
 |---|---|
 | The requested document or report is in English, even when the prompt is Thai | The chayen-it-document-writer skill |
 | Thai blogs, landing pages, marketing copy, UI strings and general prose polish | The chayen-humanizer-th skill |
-| README, onboarding guide, API reference, pull request text or release notes checked against the repository | The chayen-documentation skill |
+| README, onboarding guide, API reference, pull request text or release notes checked against the repository | The technical-writing skill |
 | Deciding or comparing architectures, ADRs, module boundaries, with no document deliverable | The chayen-architecture skill |
 | Provisioning or fixing pipelines, Terraform, Dockerfiles, Kubernetes, runbooks | The chayen-devops skill |
 | Reviewing source code or configuration for vulnerabilities | The chayen-security skill |
@@ -117,7 +117,7 @@ document deliverable. Other work stays with its owner:
 |---|---|
 | The same workflow with an English deliverable | chayen-it-document-writer |
 | Natural writing quality of general Thai prose | chayen-humanizer-th |
-| Checking README, API and engineering docs against repository facts | chayen-documentation |
+| Checking README, API and engineering docs against repository facts | technical-writing |
 | Architecture analysis and design decisions | chayen-architecture |
 | Infrastructure, deployment and operations engineering | chayen-devops |
 | Security analysis | chayen-security |

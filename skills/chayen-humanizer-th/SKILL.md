@@ -25,7 +25,7 @@ Requests that fit:
 | Request | Better fit |
 |---|---|
 | Output in English, including English text requested from a Thai prompt | Answer directly |
-| Correcting README commands, setup steps or API facts against the repository | The chayen-documentation skill |
+| Correcting README commands, setup steps or API facts against the repository | The technical-writing skill |
 | Configuring i18n frameworks, locale routing or translation key wiring | Answer directly or use the owning engineering skill |
 | Changing components, routes, state, styling or validation in a UI | The chayen-frontend skill |
 | Translation into Japanese, Chinese or other languages | Answer directly |

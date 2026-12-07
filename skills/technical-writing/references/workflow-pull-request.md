@@ -32,10 +32,10 @@ Read only the needed recipe through that owner's References table.
 
 | Owner | Existing recipe | Load when |
 |---|---|---|
-| `chayen-documentation` | `pull-requests-and-review.md` | pull-request-preparation; load only when that stage applies |
-| `chayen-documentation` | `pull-requests-and-review.md` | code-review-assistant; load only when that stage applies |
-| `chayen-documentation` | `pull-requests-and-review.md` | review-comment-resolution; load only when that stage applies |
-| `chayen-documentation` | `pull-requests-and-review.md` | standards-compliance-check; load only when that stage applies |
+| `technical-writing` | `pull-requests-and-review.md` | pull-request-preparation; load only when that stage applies |
+| `technical-writing` | `pull-requests-and-review.md` | code-review-assistant; load only when that stage applies |
+| `technical-writing` | `pull-requests-and-review.md` | review-comment-resolution; load only when that stage applies |
+| `technical-writing` | `pull-requests-and-review.md` | standards-compliance-check; load only when that stage applies |
 | `chayen-implementation` | `change-summary.md` | task-evidence-audit; load only when that stage applies |
 
 ## Technology selection

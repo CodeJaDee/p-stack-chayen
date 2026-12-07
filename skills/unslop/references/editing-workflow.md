@@ -21,7 +21,7 @@ Requests that fit:
 | Request | Better fit |
 |---|---|
 | Output in a language other than English, and translation between languages | Answer directly |
-| Checking README commands, setup steps or API facts against the repository | The chayen-documentation skill |
+| Checking README commands, setup steps or API facts against the repository | The technical-writing skill |
 | Changing components, routes, state, styling or validation in a UI | The chayen-frontend skill |
 | Fiction, poetry, speeches and personal essays, where invented detail is the task | Answer directly |
 | Questions about grammar or word choice with no text to edit | Answer directly |

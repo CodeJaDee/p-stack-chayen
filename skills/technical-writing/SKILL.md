@@ -1,7 +1,6 @@
 ---
 name: technical-writing
-description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
-disable-model-invocation: true
+description: "Write or review engineering docs to a layered standard (Diátaxis structure, Google developer style, STE rules, Global English) with every fact checked against the repository: READMEs, onboarding, API and architecture docs, RFCs, PR descriptions, review comments, release notes, commit messages, and git workflow help. Never invents commands, results, or behaviour. Not for end-user manuals, marketing copy, or security review."
 ---
 
 # Technical writing
@@ -68,3 +67,9 @@ One document, one mode. Don't mix modes. Split and link instead.
 - PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
 - Product UI strings are not documentation. Use your product's copy guidelines for those.
 - Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.
+
+## Facts and recipes
+
+State only what the repository or this session shows. Take commands from scripts, project files, and CI, behaviour from code and tests, and versions from manifests. Show a test, build, or benchmark result only if it ran in this session, with the command, or the user supplied it, attributed. Label everything else unverified.
+
+For a README, an onboarding guide, API or architecture docs, a PR description or review, release notes, or git workflow help, follow [references/docs-workflow.md](references/docs-workflow.md). It picks the recipe, checks facts, and sets the git safety rules. Where it and this file disagree on style, this file wins.

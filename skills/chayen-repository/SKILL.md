@@ -28,8 +28,8 @@ Requests that fit:
 | Request | Better fit |
 |---|---|
 | Writing or changing code, including refactors and renames | The chayen-implementation, chayen-backend, chayen-frontend, or chayen-testing skill |
-| Git operations: commit, rebase, squash, merge conflicts, branch cleanup | The chayen-documentation skill |
-| Writing a README, onboarding guide, or architecture document | The chayen-documentation skill |
+| Git operations: commit, rebase, squash, merge conflicts, branch cleanup | The technical-writing skill |
+| Writing a README, onboarding guide, or architecture document | The technical-writing skill |
 | Gathering requirements or writing acceptance criteria for new work | The chayen-requirements skill |
 | Conceptual questions with no repository involved, such as "what does git bisect do?" | Answer directly |
 | Vulnerability or dependency CVE review | The chayen-security skill |

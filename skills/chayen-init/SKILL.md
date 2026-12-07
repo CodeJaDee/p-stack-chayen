@@ -23,7 +23,7 @@ Requests that fit:
 | Request | Better fit |
 |---|---|
 | A one-off question about structure, commands, conventions, dependencies, or history | The chayen-repository skill |
-| Writing a README, onboarding guide, or architecture document for people | The chayen-documentation skill |
+| Writing a README, onboarding guide, or architecture document for people | The technical-writing skill |
 | Implementing, fixing, or refactoring code | The chayen-implementation skill, or the matching stack skill |
 | Resolving conflicts between agent instruction files | The chayen-ai-engineering skill |
 | Generic advice about project documentation with no repository involved | Answer directly |

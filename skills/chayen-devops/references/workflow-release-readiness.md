@@ -37,7 +37,7 @@ Read only the needed recipe through that owner's References table.
 | `chayen-devops` | `releases-and-provenance.md` | artifact-provenance; load only when that stage applies |
 | `chayen-devops` | `release-and-rollout.md` | deployment-validation; load only when that stage applies |
 | `chayen-devops` | `release-and-rollout.md` | rollback-verification; load only when that stage applies |
-| `chayen-documentation` | `release-notes.md` | release-notes; load only when that stage applies |
+| `technical-writing` | `release-notes.md` | release-notes; load only when that stage applies |
 
 ## Technology selection
 
@@ -59,7 +59,7 @@ explicitly; a completed plan or static check does not prove runtime delivery.
 | Assess | Acceptance, scans and compatibility | Follow release-and-rollout go/no-go procedure; check affected test levels, schema compatibility, config and residual findings. | No omitted critical risk or fabricated scan/behavior result. |
 | Rehearse | Rollback/restore plan and permitted environment | Use rollback-verification only in an authorized environment; request needed action-specific approval before mutation. | Rollback feasibility, restore limitations and unrun drills are explicit. |
 | Recommend | Evidence and unresolved gates | Provide GO_RECOMMENDED, NO_GO or INSUFFICIENT_EVIDENCE as a recommendation only; unknown mandatory checks cannot yield a positive recommendation. | Approval state remains NOT_PROVIDED unless an authorized decision was actually recorded. |
-| Handoff | Recommendation and owner record | Use release-notes via chayen-documentation when requested and deliver verification/passport or capsule. | No publish, tag, deploy, restart or release approval inferred from recommendation. |
+| Handoff | Recommendation and owner record | Use release-notes via technical-writing when requested and deliver verification/passport or capsule. | No publish, tag, deploy, restart or release approval inferred from recommendation. |
 
 ## Outputs
 

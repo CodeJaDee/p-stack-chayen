@@ -1,7 +1,3 @@
----
-name: chayen-documentation
-description: Write or update engineering docs and collaboration artifacts from verified repository facts, covering READMEs, onboarding guides, API and architecture docs, knowledge transfer, pull request descriptions, code review, review comment resolution, release notes, and git workflow help. Never invents commands, test results, or behaviour. Not for end-user manuals, marketing copy, or security review.
----
 
 # Engineering documentation and review collaboration
 
@@ -141,15 +137,15 @@ No matching workflow => continue normal native behavior.
 
 ## References
 
-Load the fact-checking checklist for any written output (workflow step 1), and one recipe (workflow step 2). Reference links resolve from this skill's directory; resolve every project file from the user's working directory, never from the skill's location.
+Load the fact-checking checklist for any written output (workflow step 1), and one recipe (workflow step 2). Reference links resolve from this file's directory; resolve every project file from the user's working directory, never from the skill's location.
 
 | Reference | Load when |
 |---|---|
-| [references/fact-checking.md](references/fact-checking.md) | Any document, description, notes, or review text will be produced |
-| [references/project-docs.md](references/project-docs.md) | Writing or updating a README, an onboarding guide, or a knowledge-transfer document |
-| [references/api-docs.md](references/api-docs.md) | Documenting an API from its contract |
-| [references/architecture-docs.md](references/architecture-docs.md) | Describing the architecture as it is, with diagrams |
-| [references/pull-requests-and-review.md](references/pull-requests-and-review.md) | Preparing a pull request, reviewing a diff, resolving review comments, or checking code against written standards |
-| [references/release-notes.md](references/release-notes.md) | Writing release notes or a changelog entry |
-| [references/git-workflow.md](references/git-workflow.md) | Branches, commits, rebases, conflict resolution, or history cleanup |
-| [references/workflow-pull-request.md](references/workflow-pull-request.md) | Multi-stage pull request preparation and review within this skill's scope; skip for a low-risk direct recipe |
+| [fact-checking.md](fact-checking.md) | Any document, description, notes, or review text will be produced |
+| [project-docs.md](project-docs.md) | Writing or updating a README, an onboarding guide, or a knowledge-transfer document |
+| [api-docs.md](api-docs.md) | Documenting an API from its contract |
+| [architecture-docs.md](architecture-docs.md) | Describing the architecture as it is, with diagrams |
+| [pull-requests-and-review.md](pull-requests-and-review.md) | Preparing a pull request, reviewing a diff, resolving review comments, or checking code against written standards |
+| [release-notes.md](release-notes.md) | Writing release notes or a changelog entry |
+| [git-workflow.md](git-workflow.md) | Branches, commits, rebases, conflict resolution, or history cleanup |
+| [workflow-pull-request.md](workflow-pull-request.md) | Multi-stage pull request preparation and review within this skill's scope; skip for a low-risk direct recipe |

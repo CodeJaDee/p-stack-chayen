@@ -32,7 +32,7 @@ Start a non-trivial task with `/chayen-mode` (`/p-stack-chayen:chayen-mode` in C
 | [`show-me-your-work`](skills/show-me-your-work/SKILL.md) | Keep a decision log for long or unattended work. |
 | [`no-comments`](skills/no-comments/SKILL.md) | Strip comments before review, with the Comment Sicko agent. |
 | [`unslop`](skills/unslop/SKILL.md) | Cut AI tells from any writing. Audit, rewrite, or write English copy for a reader. |
-| [`technical-writing`](skills/technical-writing/SKILL.md) | Write docs, PR descriptions, and commit messages to a standard. |
+| [`technical-writing`](skills/technical-writing/SKILL.md) | Write or review READMEs, API and architecture docs, PR descriptions, release notes, and commit messages, checked against the repository. |
 | [`in-your-own-words`](skills/in-your-own-words/SKILL.md) | Play back the goal before starting. |
 | [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md) | TypeScript syntax for the type-system principle. |
 | `principle-*` | 24 one-rule skills that `chayen-mode` indexes. |
@@ -54,7 +54,6 @@ Stack and writing skills, from Chayen Framework. The model picks them from their
 | [`chayen-security`](skills/chayen-security/SKILL.md) | Advisory secure code review, threat models, dependency triage. |
 | [`chayen-performance`](skills/chayen-performance/SKILL.md) | Baselines, profiling, load tests, bottlenecks. |
 | [`chayen-devops`](skills/chayen-devops/SKILL.md) | CI/CD, containers, IaC, releases, observability, runbooks. |
-| [`chayen-documentation`](skills/chayen-documentation/SKILL.md) | READMEs, API and architecture docs, PR descriptions, reviews. |
 | [`chayen-humanizer-th`](skills/chayen-humanizer-th/SKILL.md) | Thai prose: audit, rewrite, new content, including localization files. |
 | [`chayen-it-document-writer`](skills/chayen-it-document-writer/SKILL.md) / [`chayen-it-document-writer-th`](skills/chayen-it-document-writer-th/SKILL.md) | Technical, Application Design, and Infrastructure Design documents in English or Thai. |
 
