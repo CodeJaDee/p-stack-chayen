@@ -23,10 +23,10 @@ NVIDIA SkillSpector 2.12.0, static analysis only (`--no-llm`), on a clean export
 
 | Scan | Result |
 | --- | --- |
-| Without the baseline | 84 findings (18 high, 61 medium, 5 low), rated `DO_NOT_INSTALL` |
-| With [`security/skillspector-baseline.yaml`](security/skillspector-baseline.yaml) | 0 unsuppressed findings, 84 suppressed, risk score 0, rated `CAUTION` |
+| Without the baseline | 53 findings (18 high, 30 medium, 5 low), rated `DO_NOT_INSTALL` |
+| With [`security/skillspector-baseline.yaml`](security/skillspector-baseline.yaml) | 0 unsuppressed findings, 53 suppressed, risk score 0, rated `CAUTION` |
 
-The scanner matches words. Guidance has to name a danger to forbid it, such as "never force-push a shared branch", and the README links to skill files, which the scanner reads as skill enumeration. Each suppressed finding is listed in the baseline with the reason a maintainer accepted it. Chayen Framework's reviewed reasons carry over for its skills.
+The scanner matches words. Guidance has to name a danger to forbid it, such as "never force-push a shared branch", and `chayen-agent` names the path of its own skill file, which the scanner reads as skill enumeration. Each suppressed finding is listed in the baseline with the reason a maintainer accepted it. Chayen Framework's reviewed reasons carry over for its skills.
 
 `CAUTION` remains for two reasons. The package ships executable scripts. And the static parser inspected nine script files only partially (`scripts/*.mjs`, the `watch-pr` TypeScript, and one Markdown file). For `watch-pr/policy.ts` and `policy.test.ts` it also reported possible obfuscated text. A manual check found no non-ASCII text, escape sequences, encoded strings, or decoder calls in either file.
 

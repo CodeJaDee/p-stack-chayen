@@ -1,99 +1,197 @@
 # p-stack-chayen
 
-Rigorous agent workflows that install as one plugin in Claude Code, Codex, GitHub Copilot, and Antigravity. Forked from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, with the stack and writing skills of [Chayen Framework](https://github.com/CodeJaDee/codejadee-chayen-framework).
+ปลั๊กอินสำหรับ coding agent ที่ติดตั้งครั้งเดียวแล้วใช้ได้ทั้ง Claude Code, Codex, GitHub Copilot และ Antigravity มีสองส่วนหลัก:
 
-## Install
+- **วิธีทำงาน** คำสั่ง `chayen-mode` จับคู่งานกับ playbook 22 แบบ แตกขั้นตอนเป็น todo กระจายงานให้ subagent และพิสูจน์ผลกับของจริงก่อนบอกว่าเสร็จ
+- **ความรู้เฉพาะทาง** skill ราย stack สำหรับ .NET, Angular, React, Vue, SQL Server, PostgreSQL, งานทดสอบ, DevOps และ security รวมถึงงานเขียนภาษาไทยและเอกสารออกแบบระบบ
 
-| Harness | Command | Skill name |
-| --- | --- | --- |
-| Claude Code | `/plugin marketplace add CodeJaDee/p-stack-chayen` then `/plugin install p-stack-chayen@p-stack-chayen` | `/p-stack-chayen:<skill>` |
-| Codex | `codex plugin marketplace add CodeJaDee/p-stack-chayen` then `codex plugin add p-stack-chayen@p-stack-chayen` | `$p-stack-chayen:<skill>` |
-| GitHub Copilot CLI | `copilot plugin install CodeJaDee/p-stack-chayen` | `/<skill>` |
-| GitHub Copilot in VS Code | Command Palette: **Chat: Install Plugin from Source**, then `CodeJaDee/p-stack-chayen` | `/<skill>` |
-| Antigravity | `agy plugin install https://github.com/CodeJaDee/p-stack-chayen` | `/<skill>` |
+ต่อยอดจาก [pstack](https://github.com/cursor/plugins/tree/main/pstack) ของ Lauren Tan และรวม skill จาก [Chayen Framework](https://github.com/CodeJaDee/codejadee-chayen-framework)
 
-To try a local checkout without installing it: `claude --plugin-dir .` or `copilot --plugin-dir .`.
+## ติดตั้ง
 
-## Use
-
-Start a non-trivial task with `/chayen-mode` (`/p-stack-chayen:chayen-mode` in Claude Code, `$p-stack-chayen:chayen-mode` in Codex). It matches the task to one of 22 playbooks in [`skills/chayen-mode/playbooks/`](skills/chayen-mode/playbooks/), copies its steps into a todo list, and runs the other skills as the steps need them.
-
-| Skill | Use it when |
+| เครื่องมือ | คำสั่ง |
 | --- | --- |
-| [`chayen-mode`](skills/chayen-mode/SKILL.md) | Any task that needs rigor. The entry point. |
-| [`figure-it-out`](skills/figure-it-out/SKILL.md) | No playbook fits, or the work is large or unattended. |
-| [`architect`](skills/architect/SKILL.md) | Settle types, signatures, and module shape before code, or system design: ADRs, boundaries, migrations, rollouts. |
-| [`arena`](skills/arena/SKILL.md) | N parallel attempts at one task, then graft the best parts. |
-| [`swarm`](skills/swarm/SKILL.md) | N parallel workers across slices, one report. |
-| [`interrogate`](skills/interrogate/SKILL.md) | Adversaries try to break a diff. Only proven findings survive. |
-| [`how`](skills/how/SKILL.md) / [`why`](skills/why/SKILL.md) | How a subsystem works, or why it was built that way. |
-| [`tdd`](skills/tdd/SKILL.md) | A bug with a cheap local test path. |
-| [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md) | Vet a measured number before you report it. |
-| [`show-me-your-work`](skills/show-me-your-work/SKILL.md) | Keep a decision log for long or unattended work. |
-| [`no-comments`](skills/no-comments/SKILL.md) | Strip comments before review, with the Comment Sicko agent. |
-| [`unslop`](skills/unslop/SKILL.md) | Cut AI tells from any writing. Audit, rewrite, or write English copy for a reader. |
-| [`technical-writing`](skills/technical-writing/SKILL.md) | Write or review READMEs, API and architecture docs, PR descriptions, release notes, and commit messages, checked against the repository. |
-| [`in-your-own-words`](skills/in-your-own-words/SKILL.md) | Play back the goal before starting. |
-| [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md) | TypeScript syntax for the type-system principle. |
-| `principle-*` | 24 one-rule skills that `chayen-mode` indexes. |
+| Claude Code | `/plugin marketplace add CodeJaDee/p-stack-chayen` แล้ว `/plugin install p-stack-chayen@p-stack-chayen` |
+| Codex | `codex plugin marketplace add CodeJaDee/p-stack-chayen` แล้ว `codex plugin add p-stack-chayen@p-stack-chayen` |
+| GitHub Copilot CLI | `copilot plugin install CodeJaDee/p-stack-chayen` |
+| GitHub Copilot ใน VS Code | เปิด Command Palette เลือก **Chat: Install Plugin from Source** แล้วใส่ `CodeJaDee/p-stack-chayen` |
+| Antigravity | `agy plugin install https://github.com/CodeJaDee/p-stack-chayen` |
 
-Stack and writing skills, from Chayen Framework. The model picks them from their descriptions, or you can name one. Each loads its stack references only when the task needs them.
+- ถ้า repo เป็น private เครื่องที่ติดตั้งต้องมีสิทธิ์เข้าถึง repo ผ่าน git ก่อน
+- ถ้าเคยติดตั้งปลั๊กอิน `chayen@codejadee` ไว้ ให้ถอนออกก่อน เพราะ skill จะซ้ำกัน ใน Claude Code ใช้ `claude plugin uninstall chayen@codejadee`
+- อยากลองจาก clone ในเครื่องโดยไม่ติดตั้ง ใช้ `claude --plugin-dir .` หรือ `copilot --plugin-dir .`
 
-| Skill | Use it when |
-| --- | --- |
-| [`chayen-repository`](skills/chayen-repository/SKILL.md) | Read-only analysis: stack, layout, commands, change impact, history, debt. |
-| [`chayen-init`](skills/chayen-init/SKILL.md) | Write or refresh `.chayen/` project knowledge files, on request. |
-| [`chayen-requirements`](skills/chayen-requirements/SKILL.md) | Clarify requests, user stories, acceptance criteria, scope. |
-| [`chayen-implementation`](skills/chayen-implementation/SKILL.md) | Cross-layer features, bug fixes, refactors, upgrades in .NET, TypeScript, Python. |
-| [`chayen-backend`](skills/chayen-backend/SKILL.md) | APIs, auth, data access, jobs, messaging in ASP.NET Core, Node, Python. |
-| [`chayen-frontend`](skills/chayen-frontend/SKILL.md) | Web UI in Angular, React/Next.js, Vue/Nuxt, Vite, and app shells. |
-| [`chayen-data`](skills/chayen-data/SKILL.md) | SQL Server and PostgreSQL schema, migrations, queries, backfills. |
-| [`chayen-ai-engineering`](skills/chayen-ai-engineering/SKILL.md) | ML and LLM features, RAG, evals, agent permission reviews. |
-| [`chayen-testing`](skills/chayen-testing/SKILL.md) | Test strategy, unit to end-to-end tests, flaky test triage. |
-| [`chayen-security`](skills/chayen-security/SKILL.md) | Advisory secure code review, threat models, dependency triage. |
-| [`chayen-performance`](skills/chayen-performance/SKILL.md) | Baselines, profiling, load tests, bottlenecks. |
-| [`chayen-devops`](skills/chayen-devops/SKILL.md) | CI/CD, containers, IaC, releases, observability, runbooks. |
-| [`chayen-humanizer-th`](skills/chayen-humanizer-th/SKILL.md) | Thai prose: audit, rewrite, new content, including localization files. |
-| [`chayen-it-document-writer`](skills/chayen-it-document-writer/SKILL.md) / [`chayen-it-document-writer-th`](skills/chayen-it-document-writer-th/SKILL.md) | Technical, Application Design, and Infrastructure Design documents in English or Thai. |
+### อัปเดตและถอนการติดตั้ง
 
-If you have the `chayen@codejadee` plugin installed, uninstall it. Both plugins ship the Chayen skills.
-
-Agents: [`chayen-agent`](agents/chayen-agent.md) runs delegated work during a `chayen-mode` run, and [`comment-sicko`](agents/comment-sicko.md) reviews comments for `no-comments`.
-
-To have every ordinary reply follow the Thai and English style rules without a slash command, add the opt-in [response style policy](docs/response-style.md) to your own instruction file.
-
-Model choice is left to the harness. Skills use the session model unless you name one. [`docs/harness.md`](docs/harness.md) maps each step to the tools of each harness.
-
-## Layout
-
-One set of sources, plus the files each harness needs:
-
-| Path | Read by | Edit by hand |
+| เครื่องมือ | อัปเดต | ถอนการติดตั้ง |
 | --- | --- | --- |
-| `plugin.json` (Agent Plugins 1.0) | Codex, Copilot | Yes. It is the source for every manifest. |
-| `skills/<name>/SKILL.md` | All four | Yes |
-| `agents/<name>.md` | Claude Code, Antigravity | Yes |
-| `.claude-plugin/plugin.json` | Claude Code | No, generated |
-| `.claude-plugin/marketplace.json` | Claude Code, Codex, Copilot | No, generated |
-| `.antigravity-plugin/plugin.json` | Antigravity | No, generated |
-| `com.github.copilot/agents/<name>.agent.md` | Copilot | No, generated |
-| `docs/response-style/chayen-response-style.instructions.md` | You, opt-in | No, generated from `chayen-response-style.md` |
-| `tests/routing/` | Maintainers | Yes. See its [README](tests/routing/README.md). |
+| Claude Code | `claude plugin marketplace update p-stack-chayen` แล้ว `claude plugin update p-stack-chayen@p-stack-chayen` | `claude plugin uninstall p-stack-chayen@p-stack-chayen` |
+| Codex | `codex plugin marketplace upgrade` ถ้ายังได้เวอร์ชันเดิม ให้ `remove` แล้ว `add` ใหม่ | `codex plugin remove p-stack-chayen@p-stack-chayen` |
+| GitHub Copilot CLI | `copilot plugin update <ชื่อ>` โดยดูชื่อจาก `copilot plugin list` | `copilot plugin uninstall <ชื่อ>` |
+| Antigravity | ถอนแล้วติดตั้งใหม่ | `agy plugin uninstall p-stack-chayen` |
 
-After you change a source, run `node scripts/build.mjs` and commit the result. `node scripts/build.mjs --check` fails when a generated file is out of date, and both commands fail when a skill or agent uses a field that not every harness accepts.
+Claude Code ผูกการติดตั้งไว้กับเลขเวอร์ชัน จะได้ของใหม่ก็ต่อเมื่อเวอร์ชันใน `plugin.json` ขยับขึ้น
 
-## Writing skills
+## ชื่อคำสั่งในแต่ละเครื่องมือ
 
-- Frontmatter: `name` (same as the folder), `description`, and optionally `license`, `compatibility`, `metadata`, `allowed-tools`.
-- `disable-model-invocation: true` keeps a skill slash-only in Claude Code and Antigravity. Codex and Copilot ignore it and may pick the skill on their own, so write the description so that it matches only the requests you want.
-- Agents carry only `name` and `description`. Model names and tool names differ across harnesses.
-- Link to another skill with a relative path, such as `../why/SKILL.md`. Do not use `${CLAUDE_PLUGIN_ROOT}`. The build fails on a relative link that does not resolve.
-- Describe steps in plain words ("spawn a subagent", "ask the user") and add any harness-specific mapping to [`docs/harness.md`](docs/harness.md), not to the skill.
+ทุกคำสั่งในเอกสารนี้เขียนเป็นชื่อ skill เวลาเรียกจริงให้เติม prefix ตามเครื่องมือ
 
-## Security
+| เครื่องมือ | รูปแบบ | ตัวอย่าง |
+| --- | --- | --- |
+| Claude Code | `/p-stack-chayen:<ชื่อ>` | `/p-stack-chayen:chayen-mode` |
+| Codex | `$p-stack-chayen:<ชื่อ>` | `$p-stack-chayen:chayen-mode` |
+| GitHub Copilot | `/<ชื่อ>` | `/chayen-mode` |
+| Antigravity | `/<ชื่อ>` | `/chayen-mode` |
 
-The scanner results, what ships, and how to report a problem are in [SECURITY.md](SECURITY.md).
+ตัวอย่างด้านล่างใช้รูปแบบของ Claude Code
 
-## License
+## เริ่มต้นใช้งาน
 
-MIT. See [LICENSE](LICENSE).
+ตัวอย่างนี้เริ่มจากโปรเจกต์ ASP.NET Core ที่เพิ่งติดตั้งปลั๊กอินเสร็จ
+
+### 1. ให้ agent รู้จักโปรเจกต์
+
+เปิด agent ในโฟลเดอร์โปรเจกต์ แล้วพิมพ์
+
+```text
+ช่วยสร้าง project knowledge ของ repo นี้ให้หน่อย
+```
+
+`chayen-init` จะสำรวจ stack, เวอร์ชัน, คำสั่ง build และ test แล้วเขียนไฟล์ลงโฟลเดอร์ `.chayen/` เช่น `profile.md` กับ `rules.md` จากนั้นจะถามก่อนว่าจะเพิ่มบรรทัดชี้ไปที่ไฟล์เหล่านี้ใน `AGENTS.md` หรือ `CLAUDE.md` หรือไม่ ครั้งต่อไป agent จะอ่านไฟล์ชุดนี้ก่อนสำรวจโค้ด ไม่ต้องเริ่มค้นใหม่ทุก session
+
+ขั้นนี้ไม่บังคับ แต่ช่วยให้งานถัดไปเร็วขึ้น
+
+### 2. งานแรกด้วย `chayen-mode`
+
+```text
+/p-stack-chayen:chayen-mode GET /api/orders/{id} ตอบ 500 เมื่อ order ไม่มี customer ช่วยแก้ให้หน่อย
+```
+
+สิ่งที่เกิดขึ้นตามลำดับ
+
+1. agent ทวนเป้าหมาย และบอกการแก้ที่เล็กที่สุดที่ตอบโจทย์
+2. จับคู่งานกับ playbook ในกรณีนี้คือ **Bug fix** แล้วคัดลอกขั้นตอนลง todo list
+3. อ่าน `chayen-backend` เพื่อดูวิธีทำงานกับ ASP.NET Core และ EF Core
+4. ส่งงานสืบหาสาเหตุและงานแก้ให้ subagent แล้วตรวจ diff เอง
+5. รัน build และ test ด้วยคำสั่งจริงของโปรเจกต์
+6. ตอบกลับพร้อมหลักฐาน และบอกว่าหลักการข้อไหนมีผลกับการตัดสินใจตรงไหน
+
+ใช้ `chayen-mode` กับงานที่ต้องการความรัดกุม เช่น แก้ bug, เพิ่ม feature, refactor หรือตามดู PR ถ้าเป็นคำถามสั้นๆ ถามตามปกติได้เลย
+
+### 3. ถามตามปกติ แล้วให้ agent เลือก skill เอง
+
+skill ราย stack และ skill งานเขียนไม่ต้องพิมพ์ชื่อ agent เลือกให้จากเนื้องาน
+
+```text
+เขียน EF Core migration เพิ่ม index ที่ Orders.CreatedAt บน SQL Server
+```
+
+agent จะหยิบ `chayen-data` หรือ `chayen-backend` มาใช้
+
+```text
+เกลาข้อความภาษาไทยใน locales/th.json ให้อ่านลื่นขึ้น ห้ามแตะ key และ placeholder
+```
+
+agent จะหยิบ `chayen-humanizer-th` มาใช้
+
+### 4. เรียก skill เจาะจงเมื่อต้องการ
+
+```text
+/p-stack-chayen:how ระบบ login ของโปรเจกต์นี้ทำงานยังไง
+/p-stack-chayen:interrogate ช่วยหาจุดพังของ diff นี้
+/p-stack-chayen:arena ลองทำหน้า dashboard นี้ 3 แบบแล้วเลือกแบบที่ดีที่สุด
+```
+
+## คำสั่งทั้งหมด
+
+### คำสั่งที่เรียกเอง
+
+กลุ่มนี้ทำงานเมื่อพิมพ์ชื่อคำสั่งเท่านั้น ใน Claude Code และ Antigravity agent จะไม่หยิบไปใช้เอง ส่วน Codex และ Copilot ไม่รองรับการปิดแบบนี้ จึงอาจเลือกใช้เองเมื่อคำขอตรงกับคำอธิบาย
+
+| คำสั่ง | ทำอะไร |
+| --- | --- |
+| `chayen-mode` | จุดเริ่มต้นของงานที่ต้องการความรัดกุม จับคู่งานกับ playbook แตก todo กระจายงานให้ subagent และพิสูจน์ผลก่อนส่ง |
+| `figure-it-out` | ออกแบบ playbook ใหม่เมื่อไม่มีแบบไหนเข้ากับงาน เช่น migration ใหญ่หรืองานที่ปล่อยให้ทำต่อเนื่องโดยไม่มีคนเฝ้า พร้อมบันทึกการตัดสินใจ |
+| `arena` | ให้ agent หลายตัวทำงานเดียวกันพร้อมกัน เลือกผลงานที่ดีที่สุดเป็นฐาน แล้วดึงส่วนเด่นของตัวอื่นมารวม |
+| `swarm` | แบ่งงานเป็นชิ้นให้ agent หลายตัวทำพร้อมกัน แล้วรวมผลเป็นรายงานเดียว |
+| `interrogate` | ให้ agent ฝ่ายค้านพยายามทำให้ diff หรือแบบที่ออกแบบไว้พัง เก็บเฉพาะข้อค้นพบที่พิสูจน์ได้ |
+| `how` | อธิบายว่าระบบย่อยทำงานอย่างไร หรือโค้ดใหม่ควรอยู่ที่ไหน |
+| `why` | อธิบายว่าทำไมโค้ดหรือการออกแบบถึงเป็นแบบนี้ พร้อมอ้างหลักฐานจาก history |
+| `tdd` | แก้ bug แบบเขียน test ที่ fail ก่อน ใช้เมื่อมี test ในเครื่องที่รันได้เร็ว |
+| `benchmark-checklist` | ตรวจตัวเลข performance ที่วัดมาก่อนรายงาน เช่น คอขวดอยู่ที่ไหน ตั้งค่าเหมือน production ไหม วัดซ้ำได้ผลเดิมไหม |
+| `show-me-your-work` | เก็บบันทึกการตัดสินใจเป็นไฟล์ TSV สำหรับงานยาวหรืองานที่ไม่มีคนเฝ้า |
+| `no-comments` | ให้ agent Comment Sicko ตรวจ comment ในโค้ดก่อนส่ง review แล้วลบหรือแก้ตามที่ยอมรับ |
+| `in-your-own-words` | ให้ agent ทวนเป้าหมายและปัญหาของคุณด้วยคำของมันเอง |
+| `typescript-best-practices` | แนวทางเขียน TypeScript ใช้คู่กับหลักการเรื่อง type system |
+| `principle-*` | หลักการ 24 ข้อที่ `chayen-mode` อ่านตามสถานการณ์ เช่น `principle-laziness-protocol` (เขียนให้น้อยที่สุด) และ `principle-prove-it-works` (พิสูจน์กับของจริง) เรียกตรงได้ทุกข้อ |
+
+### Skill ที่ agent เลือกใช้เองตามงาน
+
+กลุ่มนี้ไม่ต้องพิมพ์ชื่อ agent จะหยิบมาใช้เมื่อเนื้องานตรง แต่จะพิมพ์ชื่อเพื่อบังคับใช้ก็ได้
+
+| Skill | ใช้กับงาน |
+| --- | --- |
+| `chayen-repository` | วิเคราะห์ codebase โดยไม่แก้โค้ด เช่น stack, เวอร์ชัน, คำสั่ง build/test, dependency, ผลกระทบของการเปลี่ยน, technical debt |
+| `chayen-init` | สร้างหรืออัปเดตไฟล์ความรู้ของโปรเจกต์ใน `.chayen/` ทำเมื่อสั่งเท่านั้น |
+| `chayen-requirements` | ทำ requirement ให้ชัดก่อนเขียนโค้ด เช่น user story, acceptance criteria, edge case, ขอบเขตงาน |
+| `architect` | ออกแบบก่อนเขียนโค้ด ทั้งระดับ type และ module และระดับระบบ เช่น ADR, ขอบเขตของ service, multitenancy, แผน migration, แผน rollout |
+| `chayen-implementation` | แก้โค้ดข้ามหลายชั้น แก้ bug, refactor, อัปเกรด dependency ใน .NET, TypeScript และ Python ถ้าใช้ภายใต้ `chayen-mode` ตัว playbook จะเป็นผู้กำหนดขั้นตอน |
+| `chayen-backend` | API, validation, auth, data access, background job, messaging ใน ASP.NET Core, Node และ Python |
+| `chayen-frontend` | UI ใน Angular, React/Next.js, Vue/Nuxt, Vite รวมถึง PWA, Electron และ Tauri |
+| `chayen-data` | schema, migration, query และ index ใน SQL Server และ PostgreSQL ผ่าน EF Core, Dapper, Prisma หรือ SQL ตรง |
+| `chayen-testing` | วางกลยุทธ์ test เขียน unit test ไปจนถึง end-to-end test และแก้ test ที่ fail ไม่สม่ำเสมอ ด้วย xUnit, Jest, Vitest, Playwright, pytest และอื่นๆ |
+| `chayen-security` | ตรวจโค้ดด้าน security, threat model, secret ที่หลุด, injection, XSS, dependency ที่มีช่องโหว่ |
+| `chayen-performance` | วัด baseline, profiling, load test, หาคอขวด, memory leak |
+| `chayen-devops` | CI/CD, Dockerfile, Terraform, Kubernetes, release, observability, runbook |
+| `chayen-ai-engineering` | ฟีเจอร์ ML และ LLM, RAG, eval ของ prompt, ตรวจสิทธิ์ของ agent |
+| `technical-writing` | เขียนหรือรีวิว README, API doc, architecture doc, PR description, release notes, commit message โดยตรวจทุกข้อเท็จจริงกับ repo |
+| `unslop` | ตัดสำนวนแบบ AI ออกจากงานเขียน และเกลาหรือเขียนข้อความภาษาอังกฤษ เช่น บทความ, landing page, ข้อความใน UI |
+| `chayen-humanizer-th` | ตรวจ เกลา หรือเขียนข้อความภาษาไทย รวมถึงข้อความในไฟล์ localization |
+| `chayen-it-document-writer` | เขียนและตรวจเอกสาร Technical, Application Design และ Infrastructure Design ภาษาอังกฤษ |
+| `chayen-it-document-writer-th` | เอกสารชุดเดียวกันเป็นภาษาไทย รวมถึงแปลจากภาษาอังกฤษ |
+
+### Playbook ของ `chayen-mode`
+
+ไม่ต้องเรียกเอง `chayen-mode` จะเลือกให้ตามงาน แต่จะระบุชื่อในคำขอก็ได้ เช่น "ใช้ playbook Refactoring"
+
+| Playbook | ใช้เมื่อ |
+| --- | --- |
+| Investigation | ต้องหาคำตอบของคำถาม แล้วเขียนสรุปพร้อมหลักฐาน |
+| Bug fix | แก้ bug โดยวางแผน ส่งงานให้ subagent แล้วตรวจผลเอง |
+| Feature | เพิ่มความสามารถใหม่ |
+| Refactoring | เปลี่ยนโครงสร้างโค้ดโดยพฤติกรรมต้องเหมือนเดิม |
+| Perf issue | แก้ปัญหา performance โดยผูกทุกการแก้กับตัวเลขที่วัดได้ |
+| Hillclimb | ปรับตัวเลขตัวหนึ่งให้ดีขึ้นซ้ำๆ เทียบกับ harness ที่ล็อกไว้ |
+| Runtime forensics | วินิจฉัยปัญหาจาก process ที่รันอยู่จริง |
+| Trace forensics | วินิจฉัยจากไฟล์ trace หรือ profile ที่มีอยู่แล้ว |
+| Prototype | ทำต้นแบบเพื่อตัดสินใจเรื่องการออกแบบ แล้วทิ้งต้นแบบ |
+| Visual parity | ทำให้หน้าจอเหมือนต้นฉบับทุกพิกเซล ตรวจด้วย image diff |
+| Eval | ออกแบบและรันการทดลองเพื่อวัดผลของการเปลี่ยนแปลง |
+| Authoring a skill | เขียน skill ใหม่ |
+| Multi-phase plan | เขียนแผนหลายเฟสเป็น checklist ให้คนอื่นทำตาม ไม่ลงมือเขียนโค้ดเอง |
+| Opening a PR | เปิด PR เป็น commit เล็กที่ merge ได้ทีละชิ้น ทุก playbook จบที่ขั้นนี้ |
+| Babysit | ตามดู PR ทีละตัวจน CI ผ่าน และหยุดเมื่อถึงจุดที่ต้องให้คนตัดสิน |
+| Shipping | ตรวจ PR แต่ละตัวแยกกันก่อน merge stack ที่ผ่านแล้ว |
+| Autopilot-full | ให้ agent หนึ่งตัวดูแล PR หนึ่งตัวตั้งแต่สร้างจน merge โดยมีชุด agent ที่ไม่ได้เขียนโค้ดเป็นผู้ตรวจ |
+| Autopilot-stack | เหมือน Autopilot-full แต่หยุดเมื่อตรวจผ่าน ไม่ merge เอง |
+| Autonomous run | ทำงานต่อเนื่องจนถึงเงื่อนไขที่กำหนดว่าเสร็จ |
+| Session pickup | รับงานต่อจาก session ก่อน โดยอ่านร่องรอยเดิมแทนการทำซ้ำ |
+| Pause safely | หยุดงานโดยทิ้ง checkpoint ให้ agent ตัวใหม่ทำต่อได้ |
+| Worktree cleanup | ล้าง git worktree ที่ไม่ใช้แล้ว โดยถามก่อนลบงานที่ยังไม่ commit |
+
+### Agent
+
+| Agent | หน้าที่ |
+| --- | --- |
+| `chayen-agent` | subagent ที่ `chayen-mode` ส่งงานให้ทำ อ่านกฎของ `chayen-mode` ก่อนเริ่มทุกครั้ง |
+| `comment-sicko` | ตรวจ comment ในโค้ดให้ `no-comments` |
+
+## ตั้งค่าเพิ่มเติม
+
+- **อยากให้ทุกคำตอบใช้สไตล์ภาษาไทยและอังกฤษเดียวกันโดยไม่ต้องพิมพ์ `chayen-mode`** ให้เพิ่ม [response style policy](docs/response-style.md) ลงในไฟล์ instruction ของคุณเอง ปลั๊กอินไม่เปิดให้อัตโนมัติ
+- **เลือก model** skill ใช้ model ของ session ปัจจุบัน ถ้าต้องการ model อื่นให้ระบุในคำขอ
+- **ใช้กับเครื่องมืออื่น** [docs/harness.md](docs/harness.md) อธิบายว่าแต่ละขั้นตอนใช้เครื่องมืออะไรของแต่ละโปรแกรม
+
+---
+
+คนที่ต้องการแก้ไขหรือเพิ่ม skill อ่าน [docs/contributing.md](docs/contributing.md) · ความปลอดภัยดูที่ [SECURITY.md](SECURITY.md) · สัญญาอนุญาต MIT ดู [LICENSE](LICENSE)
