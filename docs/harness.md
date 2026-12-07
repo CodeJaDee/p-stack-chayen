@@ -9,7 +9,7 @@ When a step needs something your harness lacks, put one line in your reply, `Ski
 | Step | Claude Code | Codex | GitHub Copilot | Antigravity |
 | --- | --- | --- | --- | --- |
 | Run another bundled skill | Read `<plugin>/skills/<name>/SKILL.md` and follow it. The skill tool refuses skills marked `disable-model-invocation`. | Read `<plugin>/skills/<name>/SKILL.md` and follow it. | Same | Same |
-| Tell the user to type a skill | `/p-stack-chayen:<name>` | `$p-stack-chayen:<name>` | `/<name>` | `/<name>` |
+| Tell the user to type a skill | `/p-stack-chayen:<name>` | `$<name>` | `/<name>` | `/<name>` |
 
 ## Subagents
 
