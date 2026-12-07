@@ -6,7 +6,7 @@ The response style policy is a short instruction block that steers how your agen
 | --- | --- |
 | Rigorous work with its replies in this style | `/chayen-mode`. Its "Writing the reply" section already carries the Thai and language rules. |
 | An edit, audit, or rewrite of an article, README, landing page, or UI copy | The **unslop** skill for English, or **chayen-humanizer-th** for Thai. No setup needed. |
-| Every ordinary reply worded this way, without a slash command | This policy, added once to your host's instruction file |
+| Every ordinary reply worded this way, without a slash command | This policy, added once to your host's instruction file. `/chayen-response-style` does it for you and lets you pick Thai or English as the default reply language. |
 
 No host lets a plugin add an always-on instruction file, and this plugin uses no hooks or installers to do it.
 
@@ -37,7 +37,17 @@ Pick one location per host. A dedicated file is easiest, because it never touche
 
 Load it once. VS Code Copilot Chat also reads `~/.claude/rules/` and `~/.claude/CLAUDE.md`, so if you use the Claude Code file, skip the Copilot file for VS Code. If `~/.codex/AGENTS.override.md` exists and is not empty, Codex reads it instead of `AGENTS.md`, so put the block there.
 
-## Turn it on
+## Turn it on with the skill
+
+Run `/chayen-response-style` (the prefix depends on your host, see the README). It asks for the mode, the default reply language (Thai or English) and the host, then shows the exact change and waits for your approval. It backs up an existing file, writes only the one target file, and reads it back to check. Run it again to switch language or remove the policy.
+
+The skill copies the canonical text and makes two changes: the `BEGIN` line becomes `<!-- BEGIN chayen-response-style v1 lang=th -->` (or `lang=en`), and one paragraph is added after "Output language":
+
+> **Default reply language.** Reply in Thai, whatever language the user's message is in, unless the user asks for another language or the artifact being written has an established locale in another language. This replaces the latest-message fallback above.
+
+Without the skill, the canonical text has no default language, which is the behavior described above. The skill has not been tested on real hosts, and for Antigravity it asks you for the file path because that location is not verified.
+
+## Turn it on by hand
 
 1. Read the canonical file at the plugin version you want.
 2. Back up the target file if it exists, for example as `<file>.bak-<date>`.
@@ -61,7 +71,7 @@ A listed file shows that the host read it, not that the model follows it. Try a 
 
 ## Turn it off
 
-Delete the dedicated file, or delete the lines from `<!-- BEGIN chayen-response-style v1 -->` to the matching `END` line in a shared file. Restore your backup to roll back exactly. Start a new session afterwards.
+Run `/chayen-response-style` and choose remove, or do it by hand: delete the dedicated file, or delete the lines from `<!-- BEGIN chayen-response-style v1 -->` (with ` lang=th` or ` lang=en` if the skill wrote it) to the matching `END` line in a shared file. Restore your backup to roll back exactly. Start a new session afterwards.
 
 ## Cost and limits
 

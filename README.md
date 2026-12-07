@@ -124,6 +124,7 @@ agent จะหยิบ `chayen-humanizer-th` มาใช้
 | `show-me-your-work` | บันทึกการตัดสินใจลงไฟล์ TSV สำหรับงานยาวหรืองานที่ไม่มีคนเฝ้า |
 | `no-comments` | ให้ agent Comment Sicko ตรวจ comment ในโค้ดก่อนส่ง review แล้วลบหรือแก้เฉพาะข้อที่ยอมรับ |
 | `in-your-own-words` | ให้ agent เล่าเป้าหมายและปัญหาของคุณกลับมาด้วยคำพูดของตัวเอง |
+| `chayen-response-style` | เพิ่ม ปรับ หรือถอด response style policy ในไฟล์ instruction ของคุณ โดยเลือกภาษาตอบเริ่มต้นเป็นไทยหรืออังกฤษ จะแสดงสิ่งที่จะเขียนและรอให้คุณยืนยันก่อนเสมอ |
 | `typescript-best-practices` | แนวทางเขียน TypeScript ที่ใช้คู่กับหลักการเรื่อง type system |
 | `principle-*` | หลักการ 24 ข้อที่ `chayen-mode` หยิบมาอ่านตามสถานการณ์ เช่น `principle-laziness-protocol` (เขียนให้น้อยที่สุด) และ `principle-prove-it-works` (พิสูจน์กับของจริง) เรียกตรงได้ทุกข้อ |
 
@@ -190,7 +191,7 @@ agent จะหยิบ `chayen-humanizer-th` มาใช้
 
 ## ตั้งค่าเพิ่มเติม
 
-- **อยากให้ทุกคำตอบใช้สไตล์ภาษาไทยและอังกฤษแบบเดียวกันโดยไม่ต้องพิมพ์ `chayen-mode`** ให้เพิ่ม [response style policy](docs/response-style.md) ลงในไฟล์ instruction ของคุณเอง ปลั๊กอินไม่ได้เปิดให้อัตโนมัติ
+- **อยากให้ทุกคำตอบใช้สไตล์ภาษาไทยและอังกฤษแบบเดียวกันโดยไม่ต้องพิมพ์ `chayen-mode`** ให้เพิ่ม [response style policy](docs/response-style.md) ลงในไฟล์ instruction ของคุณเอง ปลั๊กอินไม่ได้เปิดให้อัตโนมัติ แต่สั่ง `chayen-response-style` ให้ช่วยเพิ่มได้ โดยเลือกภาษาตอบเริ่มต้นเป็นไทยหรืออังกฤษ
 - **เลือก model** skill ใช้ model ของ session ปัจจุบัน ถ้าต้องการ model อื่นให้บอกในคำขอ
 - **ขั้นตอนเดียวกันในแต่ละโปรแกรม** [docs/harness.md](docs/harness.md) เทียบให้ดูว่าแต่ละขั้นตอนใช้เครื่องมือตัวไหนใน Claude Code, Codex, Copilot และ Antigravity
 
