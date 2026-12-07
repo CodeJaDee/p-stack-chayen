@@ -4,7 +4,8 @@
 //
 // Sources:   plugin.json (Agent Plugins 1.0), skills/<name>/SKILL.md, agents/<name>.md
 // Generated: .claude-plugin/plugin.json, .claude-plugin/marketplace.json,
-//            .antigravity-plugin/plugin.json, com.github.copilot/agents/<name>.agent.md
+//            .antigravity-plugin/plugin.json, com.github.copilot/agents/<name>.agent.md,
+//            docs/response-style/chayen-response-style.instructions.md
 //
 // node scripts/build.mjs           write the generated files
 // node scripts/build.mjs --check   fail if a generated file is missing or out of date
@@ -23,6 +24,8 @@ const SKILL_KEYS = new Set(["name", "description", "license", "compatibility", "
 const AGENT_KEYS = new Set(["name", "description"]);
 const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const COPILOT_AGENTS = "com.github.copilot/agents";
+// Opt-in response style policy. The Copilot copy adds applyTo frontmatter to the canonical text.
+const RESPONSE_STYLE = "docs/response-style/chayen-response-style";
 
 const problems = [];
 const read = (path) => readFileSync(join(ROOT, path), "utf8").replace(/\r\n/g, "\n");
@@ -59,6 +62,17 @@ for (const skill of skills) {
   const path = `skills/${skill}/SKILL.md`;
   if (!existsSync(join(ROOT, path))) problems.push(`skills/${skill} has no SKILL.md`);
   else checkFields(path, frontmatter(path), SKILL_KEYS, skill);
+}
+
+// Routing cases may name only skills a model can pick on its own.
+const TRIGGER_CASES = "tests/routing/trigger-cases.json";
+if (existsSync(join(ROOT, TRIGGER_CASES))) {
+  const routable = new Set(skills.filter((skill) => existsSync(join(ROOT, `skills/${skill}/SKILL.md`)) && frontmatter(`skills/${skill}/SKILL.md`).get("disable-model-invocation") !== "true"));
+  for (const c of JSON.parse(read(TRIGGER_CASES)).cases) {
+    for (const name of [...(c.expect.any_of ?? []), ...(c.expect.none_or ?? []), ...(c.forbid ?? [])]) {
+      if (!routable.has(name)) problems.push(`${TRIGGER_CASES} case ${c.id} names ${name}, which is not a model-invocable skill`);
+    }
+  }
 }
 
 const agents = existsSync(join(ROOT, "agents")) ? readdirSync(join(ROOT, "agents")).filter((name) => name.endsWith(".md")).map((name) => name.slice(0, -3)) : [];
@@ -102,6 +116,7 @@ const generated = new Map([
   ],
   [".antigravity-plugin/plugin.json", json({ $schema: "https://antigravity.google/schemas/v1/plugin.json", ...metadata })],
   ...agents.map((agent) => [`${COPILOT_AGENTS}/${agent}.agent.md`, read(`agents/${agent}.md`)]),
+  [`${RESPONSE_STYLE}.instructions.md`, `---\napplyTo: "**"\n---\n${read(`${RESPONSE_STYLE}.md`)}`],
 ]);
 
 const stale = existsSync(join(ROOT, COPILOT_AGENTS))

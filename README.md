@@ -60,6 +60,8 @@ If you have the `chayen@codejadee` plugin installed, uninstall it. Both plugins 
 
 Agents: [`chayen-agent`](agents/chayen-agent.md) runs delegated work during a `chayen-mode` run, and [`comment-sicko`](agents/comment-sicko.md) reviews comments for `no-comments`.
 
+To have every ordinary reply follow the Thai and English style rules without a slash command, add the opt-in [response style policy](docs/response-style.md) to your own instruction file.
+
 Model choice is left to the harness. Skills use the session model unless you name one. [`docs/harness.md`](docs/harness.md) maps each step to the tools of each harness.
 
 ## Layout
@@ -75,6 +77,8 @@ One set of sources, plus the files each harness needs:
 | `.claude-plugin/marketplace.json` | Claude Code, Codex, Copilot | No, generated |
 | `.antigravity-plugin/plugin.json` | Antigravity | No, generated |
 | `com.github.copilot/agents/<name>.agent.md` | Copilot | No, generated |
+| `docs/response-style/chayen-response-style.instructions.md` | You, opt-in | No, generated from `chayen-response-style.md` |
+| `tests/routing/` | Maintainers | Yes. See its [README](tests/routing/README.md). |
 
 After you change a source, run `node scripts/build.mjs` and commit the result. `node scripts/build.mjs --check` fails when a generated file is out of date, and both commands fail when a skill or agent uses a field that not every harness accepts.
 
