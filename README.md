@@ -17,15 +17,15 @@
 | GitHub Copilot ใน VS Code | เปิด Command Palette เลือก **Chat: Install Plugin from Source** แล้วใส่ `CodeJaDee/p-stack-chayen` |
 | Antigravity | `agy plugin install https://github.com/CodeJaDee/p-stack-chayen` |
 
-- ถ้า repo เป็น private เครื่องที่ติดตั้งต้องมีสิทธิ์เข้าถึง repo ผ่าน git ก่อน
 - ถ้าเคยติดตั้งปลั๊กอิน `chayen@codejadee` ไว้ ให้ถอนออกก่อน ไม่อย่างนั้น skill จะซ้ำกัน ใน Claude Code ถอนได้ด้วย `claude plugin uninstall chayen@codejadee`
-- ถ้าอยากลองจาก repo ที่ clone ไว้โดยไม่ติดตั้ง ให้ใช้ `claude --plugin-dir .` หรือ `copilot --plugin-dir .`
+- ใน Claude Code คำสั่ง `/plugin install` จะเปิดหน้าต่างให้เลือกขอบเขตการติดตั้งก่อน เลือกแล้วกดยืนยันในหน้าต่างนั้น
+- ใน Codex ให้เริ่ม session ใหม่ก่อนใช้ skill ของปลั๊กอิน
 
 ### อัปเดตและถอนการติดตั้ง
 
 | เครื่องมือ | อัปเดต | ถอนการติดตั้ง |
 | --- | --- | --- |
-| Claude Code | `claude plugin marketplace update p-stack-chayen` แล้ว `claude plugin update p-stack-chayen@p-stack-chayen` | `claude plugin uninstall p-stack-chayen@p-stack-chayen` |
+| Claude Code | `claude plugin marketplace update p-stack-chayen` แล้ว `claude plugin update p-stack-chayen@p-stack-chayen` จากนั้นเปิด session ใหม่ หรือพิมพ์ `/reload-plugins` ใน session ที่เปิดอยู่ | `claude plugin uninstall p-stack-chayen@p-stack-chayen` ถ้ามี session ที่เปิดค้างอยู่ ให้พิมพ์ `/reload-plugins` ในนั้น |
 | Codex | `codex plugin marketplace upgrade` ถ้ายังได้เวอร์ชันเดิม ให้ `remove` แล้ว `add` ใหม่ | `codex plugin remove p-stack-chayen@p-stack-chayen` |
 | GitHub Copilot CLI | `copilot plugin update <ชื่อ>` โดยดูชื่อจาก `copilot plugin list` | `copilot plugin uninstall <ชื่อ>` |
 | Antigravity | ถอนแล้วติดตั้งใหม่ | `agy plugin uninstall p-stack-chayen` |
@@ -39,7 +39,7 @@ Claude Code ผูกการติดตั้งไว้กับเลข�
 | เครื่องมือ | รูปแบบ | ตัวอย่าง |
 | --- | --- | --- |
 | Claude Code | `/p-stack-chayen:<ชื่อ>` | `/p-stack-chayen:chayen-mode` |
-| Codex | `$p-stack-chayen:<ชื่อ>` | `$p-stack-chayen:chayen-mode` |
+| Codex | `$<ชื่อ>` | `$chayen-mode` |
 | GitHub Copilot | `/<ชื่อ>` | `/chayen-mode` |
 | Antigravity | `/<ชื่อ>` | `/chayen-mode` |
 
