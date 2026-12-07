@@ -206,6 +206,8 @@ and delete them only after the user approves that exact list. Keep
 | Existing `.chayen/` with an unknown or newer `schema` | Stop. Show the files and ask; never overwrite or migrate silently. |
 | A generated file contains hand-written text | Stop before overwriting it. Show the diff and ask; offer to move the text to `rules.md` only with approval of that exact change too. |
 | Conflicting conventions | Record both with examples and which looks newer or more common. Do not pick one. |
+| `.chayen/` files conflict in a merge or rebase | Do not merge headers or generated text by hand. Resolve each conflicted generated file to either side, finish the merge, then refresh: it recomputes the hashes and re-detects what changed. For `rules.md`, show both sides and let the user pick. |
+| Initialize or refresh runs on a branch other than the default branch | Proceed, and note in `init-report.md` that a refresh of the same files on another branch will conflict; recommend refreshing on the default branch. |
 | An instruction file already has a pointer block with an older version | Offer to replace the text between its markers only. |
 | A previous run stopped before `profile.md` was written | Treat the directory as incomplete and initialize directly after schema and hand-written-text checks. |
 | More than eight units | Ask which units to profile. List the others as not profiled. |

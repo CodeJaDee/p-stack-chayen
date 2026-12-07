@@ -28,7 +28,7 @@ It does not run builds or tests unless you ask it to. It reads at most 100 sourc
 | --- | --- | --- | --- |
 | `profile.md` | Generated | Units, stacks and versions, commands, data access, architecture, where new code goes, integrations, folders not to edit, unknowns. At most 150 lines. | Before every task |
 | `rules.md` | Your team | Constraints, standards, decisions, domain glossary, known pitfalls, open questions | Before every task |
-| `conventions.md` | Generated | Explicit standards from configuration, patterns observed in the code, conflicts between patterns, and "Add a new X" recipes with real excerpts. At most 200 lines. | Before writing code |
+| `conventions.md` | Generated | Explicit standards from configuration, patterns observed in the code, conflicts between patterns, and "Add a new X" recipes with real excerpts. At most 200 lines. | Before writing code: the Explicit, Observed, and Conflicts sections, and only the recipe for the kind of code being added |
 | `units/<unit>.md` | Generated | One unit's detail and change-impact map: dependencies, entry points, API consumers, data, tests, generated code, dynamic references. Only in repositories with more than one unit. At most 150 lines. | Before changing that unit |
 | `init-report.md` | Generated | The last run: files written, paths inspected and skipped, gaps, proposed improvements. At most 120 lines. | When you review a run |
 
@@ -79,7 +79,9 @@ At the end of a `/chayen-mode` task, the agent may propose up to three entries f
 
 ## Commit and share
 
-Commit `.chayen/` so the whole team, and every host, starts from the same map. The skill recommends this but never commits for you. Each generated file's header changes on every refresh, so two branches that refresh at the same time will conflict there; refreshing on your main branch avoids that.
+Commit `.chayen/` so the whole team, and every host, starts from the same map. The skill recommends this but never commits for you.
+
+A refresh rewrites only the files whose evidence changed, header included; the others stay byte for byte. Two branches that refresh the same file still conflict in its header, so refresh on your default branch. A run on another branch says so in its report. If a merge or rebase does conflict in `.chayen/`, take either side of each generated file, finish the merge, and ask for a refresh: it recomputes the hashes. Do not merge the headers by hand. A conflict in `rules.md` is yours to resolve like any other team file.
 
 ## Remove
 

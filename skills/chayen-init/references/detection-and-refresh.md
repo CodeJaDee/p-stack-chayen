@@ -172,7 +172,10 @@ inventory.
    date and write nothing, not even `init-report.md`. Missing map sections
    or recipes still need the additive refresh below.
 5. Re-detect only the sections and units that depend on changed evidence.
-   Keep unaffected text unchanged, so the diff stays small.
+   Keep unaffected text unchanged, so the diff stays small. A file none of
+   whose evidence changed keeps its whole header, including
+   `generated_commit` and `generated_date`: its facts still hold at that
+   commit, and an untouched file cannot conflict with another branch.
 6. Without git, or when more than half the evidence changed, re-detect
    everything.
 7. Never edit `rules.md` during refresh. If new evidence contradicts a rule

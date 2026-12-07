@@ -62,7 +62,9 @@ If the request does not fit, stop following this skill and continue normally wit
   containers, browsers), CI configuration, and the current baseline result.
   When `.chayen/profile.md`, `.chayen/rules.md`, `.chayen/conventions.md`,
   and the unit file in `.chayen/units/` for the code under test are
-  present, use them as a map. A file's facts are leads, not facts, when
+  present, use them as a map. In `conventions.md`, read the Explicit,
+  Observed, and Conflicts sections and only the "Add a new" recipe for the
+  kind of test you add. A file's facts are leads, not facts, when
   `git diff --name-only <generated_commit> HEAD -- <its evidence paths>` or
   `git status --porcelain -- <its evidence paths>` prints anything, or when
   its `generated_commit` is `none` or missing from local history. Confirm

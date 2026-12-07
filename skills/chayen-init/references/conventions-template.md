@@ -72,5 +72,8 @@ Example: `<path:line>`
   specifics and a citation immediately after them, or remove them.
 - Recommendations and proposed improvements never go in this file. Put
   them in `init-report.md` and summarize them in conversation.
+- Keep the headings exactly `## Explicit`, `## Observed`, `## Conflicts`,
+  and `## Add a new <kind>`, one recipe per heading. Readers load the first
+  three sections and only the recipe for the kind they add.
 - Keep the file at most 200 lines. Unit-specific patterns go in unit files.
   Shorten excerpts and repeated prose before cutting any evidenced recipe.
