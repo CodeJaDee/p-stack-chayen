@@ -1,6 +1,6 @@
 # p-stack-chayen
 
-Rigorous agent workflows that install as one plugin in Claude Code, Codex, GitHub Copilot, and Antigravity. Forked from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan.
+Rigorous agent workflows that install as one plugin in Claude Code, Codex, GitHub Copilot, and Antigravity. Forked from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, with the stack and writing skills of [Chayen Framework](https://github.com/CodeJaDee/codejadee-chayen-framework).
 
 ## Install
 
@@ -35,6 +35,29 @@ Start a non-trivial task with `/chayen-mode` (`/p-stack-chayen:chayen-mode` in C
 | [`in-your-own-words`](skills/in-your-own-words/SKILL.md) | Play back the goal before starting. |
 | [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md) | TypeScript syntax for the type-system principle. |
 | `principle-*` | 24 one-rule skills that `chayen-mode` indexes. |
+
+Stack and writing skills, from Chayen Framework. The model picks them from their descriptions, or you can name one. Each loads its stack references only when the task needs them.
+
+| Skill | Use it when |
+| --- | --- |
+| [`chayen-repository`](skills/chayen-repository/SKILL.md) | Read-only analysis: stack, layout, commands, change impact, history, debt. |
+| [`chayen-init`](skills/chayen-init/SKILL.md) | Write or refresh `.chayen/` project knowledge files, on request. |
+| [`chayen-requirements`](skills/chayen-requirements/SKILL.md) | Clarify requests, user stories, acceptance criteria, scope. |
+| [`chayen-architecture`](skills/chayen-architecture/SKILL.md) | Options and trade-offs, ADRs, boundaries, migration plans. |
+| [`chayen-implementation`](skills/chayen-implementation/SKILL.md) | Cross-layer features, bug fixes, refactors, upgrades in .NET, TypeScript, Python. |
+| [`chayen-backend`](skills/chayen-backend/SKILL.md) | APIs, auth, data access, jobs, messaging in ASP.NET Core, Node, Python. |
+| [`chayen-frontend`](skills/chayen-frontend/SKILL.md) | Web UI in Angular, React/Next.js, Vue/Nuxt, Vite, and app shells. |
+| [`chayen-data`](skills/chayen-data/SKILL.md) | SQL Server and PostgreSQL schema, migrations, queries, backfills. |
+| [`chayen-ai-engineering`](skills/chayen-ai-engineering/SKILL.md) | ML and LLM features, RAG, evals, agent permission reviews. |
+| [`chayen-testing`](skills/chayen-testing/SKILL.md) | Test strategy, unit to end-to-end tests, flaky test triage. |
+| [`chayen-security`](skills/chayen-security/SKILL.md) | Advisory secure code review, threat models, dependency triage. |
+| [`chayen-performance`](skills/chayen-performance/SKILL.md) | Baselines, profiling, load tests, bottlenecks. |
+| [`chayen-devops`](skills/chayen-devops/SKILL.md) | CI/CD, containers, IaC, releases, observability, runbooks. |
+| [`chayen-documentation`](skills/chayen-documentation/SKILL.md) | READMEs, API and architecture docs, PR descriptions, reviews. |
+| [`chayen-humanizer-en`](skills/chayen-humanizer-en/SKILL.md) / [`chayen-humanizer-th`](skills/chayen-humanizer-th/SKILL.md) | English or Thai prose: audit, rewrite, new content. |
+| [`chayen-it-document-writer`](skills/chayen-it-document-writer/SKILL.md) / [`chayen-it-document-writer-th`](skills/chayen-it-document-writer-th/SKILL.md) | Technical, Application Design, and Infrastructure Design documents in English or Thai. |
+
+If you have the `chayen@codejadee` plugin installed, uninstall it. Both plugins ship these 18 skills.
 
 Agents: [`chayen-agent`](agents/chayen-agent.md) runs delegated work during a `chayen-mode` run, and [`comment-sicko`](agents/comment-sicko.md) reviews comments for `no-comments`.
 
