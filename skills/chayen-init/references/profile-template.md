@@ -19,8 +19,10 @@ adds them directly and records the changes in `init-report.md`.
 For a single unit spanning several areas, group the map sections under
 `## Backend`, `## Frontend`, `## Data` and `## Testing`, including only
 evidenced areas. Use subheadings for architecture, entry points, APIs and
-dynamic references within the owning area. Keep shared overview, commands
-and instruction rules outside those groups. Put absent-area evidence in
+dynamic references within the owning area. Keep shared overview, commands,
+business rules in code, and instruction rules outside those groups. In a
+multi-unit repository, business rules go in each unit file, not in
+`profile.md`. Put absent-area evidence in
 the overview, not under an empty area heading. Put "Add a new X" recipes
 in `conventions.md`; use the conventions template's recipe format.
 
@@ -55,6 +57,13 @@ evidence:
 
 ## Data
 <Database provider, data-access library, migration tool and folder, per unit, with citations.>
+
+## Business rules in code
+<Single-unit repositories only; unit files carry their own. Rules the code enforces today, as found. They describe the code, not rules the team approved.>
+
+| Rule | Enforced by | Evidence |
+|---|---|---|
+| <what is blocked or required, in the code's own terms> | <unique index, check constraint, validator, guard, state transition> | <path:line> |
 
 ## Architecture
 <Three to ten lines: layers or modules and dependency direction, each with evidence. Name an architectural style only when at least two cited files show it; otherwise describe what is there.>
@@ -121,6 +130,13 @@ evidence:
 ## Data
 <Database provider and data-access library from package references, model and migration locations, migration command.>
 
+## Business rules in code
+<Rules the code enforces today, as found. They describe the code, not rules the team approved.>
+
+| Rule | Enforced by | Evidence |
+|---|---|---|
+| <what is blocked or required, in the code's own terms> | <unique index, check constraint, validator, guard, state transition> | <path:line> |
+
 ## Tests
 | Test project or folder | Covers | Command | Status |
 |---|---|---|---|
@@ -163,6 +179,9 @@ unit has, with a real excerpt of at most 20 lines and cited ordered steps.>
 - Never leave a present area as a stub. "Handles business logic", "contains
   various utilities", and "follows standard patterns" need concrete
   specifics and a citation immediately after them, or remove them.
+- Each business rule row states only what the cited code does. At most 10
+  rows per file; the rest go under follow-up in `init-report.md`. With
+  nothing found, write "none found" with the terms searched.
 - Put proposals in `init-report.md`, never in profile facts or conventions.
 - No secret values, connection strings, hostnames with credentials, or
   personal data. Record key names and locations only.

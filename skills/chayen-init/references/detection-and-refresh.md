@@ -143,6 +143,30 @@ inventory.
       imports, and framework settings such as Django `INSTALLED_APPS`.
       When nothing is found, write "none found" with the terms searched.
 
+## Business rules in code (per unit)
+
+Record the invariants a change could break, from code that enforces them.
+
+- [ ] Use the files already read within the budget, plus a targeted search
+      for: unique indexes and constraints (`IsUnique()`, `UNIQUE`), check
+      constraints and ranges, required relations, state transitions, and
+      guards that reject a request with a domain error or a 409 or 422
+      response. Look in migrations, model configuration, validators
+      (FluentValidation `RuleFor`, data annotations, Zod schemas, Pydantic
+      validators, Django model `constraints`), and domain services.
+- [ ] Cite the `path:line` that enforces each rule and state only what that
+      code does. Never take a rule from a name, a comment, a test title, or
+      documentation alone. A rule that only those state goes in
+      `init-report.md` as `unknown` until code is found that enforces it.
+- [ ] Keep at most 10 rows per file. Prefer rules that data depends on or
+      that more than one file enforces. List the rest under follow-up in
+      `init-report.md`, and name the **chayen-requirements** skill for a
+      full extraction.
+- [ ] These rows are observed, not approved. Never copy them into
+      `rules.md`. When one contradicts `rules.md`, report the conflict in
+      `init-report.md` for the user to decide.
+- [ ] With nothing found, write "none found" with the terms searched.
+
 ## Evidence fingerprints
 
 - [ ] Record the commit with `git rev-parse HEAD`, and note uncommitted
@@ -181,8 +205,8 @@ inventory.
 7. Never edit `rules.md` during refresh. If new evidence contradicts a rule
    there, report the conflict and let the user decide. If `rules.md` is
    missing, create it directly with at most five open questions.
-8. Add missing map sections and cited recipes on refresh, even when evidence
-   hashes are unchanged. Keep the schema `project-knowledge/1`.
+8. Add missing map sections, the business rules section, and cited recipes
+   on refresh, even when evidence hashes are unchanged. Keep the schema `project-knowledge/1`.
 9. Overwrite generated content directly after the schema and hand-written
    text checks. Never request content approval for ordinary generated files.
    Regenerate `init-report.md` on every refresh that writes, with changes,

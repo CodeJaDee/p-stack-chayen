@@ -26,13 +26,15 @@ It does not run builds or tests unless you ask it to. It reads at most 100 sourc
 
 | File | Owner | Holds | Read |
 | --- | --- | --- | --- |
-| `profile.md` | Generated | Units, stacks and versions, commands, data access, architecture, where new code goes, integrations, folders not to edit, unknowns. At most 150 lines. | Before every task |
+| `profile.md` | Generated | Units, stacks and versions, commands, data access, business rules in code, architecture, where new code goes, integrations, folders not to edit, unknowns. At most 150 lines. | Before every task |
 | `rules.md` | Your team | Constraints, standards, decisions, domain glossary, known pitfalls, open questions | Before every task |
 | `conventions.md` | Generated | Explicit standards from configuration, patterns observed in the code, conflicts between patterns, and "Add a new X" recipes with real excerpts. At most 200 lines. | Before writing code: the Explicit, Observed, and Conflicts sections, and only the recipe for the kind of code being added |
-| `units/<unit>.md` | Generated | One unit's detail and change-impact map: dependencies, entry points, API consumers, data, tests, generated code, dynamic references. Only in repositories with more than one unit. At most 150 lines. | Before changing that unit |
+| `units/<unit>.md` | Generated | One unit's detail and change-impact map: dependencies, entry points, API consumers, data, business rules in code, tests, generated code, dynamic references. Only in repositories with more than one unit. At most 150 lines. | Before changing that unit |
 | `init-report.md` | Generated | The last run: files written, paths inspected and skipped, gaps, proposed improvements. At most 120 lines. | When you review a run |
 
 Every generated fact carries a label: `found` cites a `path:line` or a command and its output, `inferred` states its reasoning, and `unknown` says what would resolve it. A command is `DISCOVERED` when it was found in a file, and `VERIFIED` only when it ran in that session at your request. `VERIFIED` records that it ran, not that it passed.
+
+"Business rules in code" lists up to 10 invariants the code enforces today, such as a unique index or a guard that rejects a duplicate, each with the `path:line` that enforces it. They describe the code, not rules your team approved, so they never go into `rules.md`; a contradiction between the two is reported for you to decide. For a full extraction, ask for the `chayen-requirements` skill.
 
 Generated files may be replaced on refresh. `rules.md` is never overwritten: the skill creates it once, with at most five open questions the code cannot answer, and changes it only when you approve an exact diff.
 

@@ -98,7 +98,8 @@ arise.
    full, within the run limits of 100 source, 20 test, and 5 migration files.
    Detect stacks and versions,
    data access, real commands, layout, where new code belongs, conventions,
-   integrations, folders not to edit, and unknowns, plus the unit's impact
+   integrations, folders not to edit, business rules enforced in code, and
+   unknowns, plus the unit's impact
    map (boundary and dependencies, entry points, API ownership and
    consumers, data and migrations, tests, generated code, and dynamic
    references), each from evidence or `unknown`. For refresh, follow its
@@ -147,13 +148,14 @@ and delete them only after the user approves that exact list. Keep
 
 - `.chayen/profile.md`: overview, units, stacks and versions, data access,
   commands with status, architecture summary with evidence, where new code
-  goes, integrations, folders not to edit, instruction-file rules, unknowns.
+  goes, integrations, folders not to edit, business rules in code (single
+  unit), instruction-file rules, unknowns.
 - `.chayen/conventions.md`: explicit standards with sources, and observed
   patterns with examples and recipes for adding code in a single unit.
 - `.chayen/rules.md`: the team-owned file for constraints, standards,
   decisions, glossary, pitfalls, and open questions.
-- `.chayen/units/<unit>.md`: per-unit detail and the unit's change-impact
-  map and recipes, only for multi-unit repositories (a single-unit repository
+- `.chayen/units/<unit>.md`: per-unit detail, the unit's change-impact
+  map, its business rules in code, and recipes, only for multi-unit repositories (a single-unit repository
   keeps the map in `profile.md`).
 - `.chayen/init-report.md`: generated run report, read when reviewing the
   run, never required on every task.
@@ -174,6 +176,8 @@ and delete them only after the user approves that exact list. Keep
 - Every generated file has a complete header with `schema`,
   `generated_commit`, and its evidence list, including tree ids for the
   folders its map summarizes.
+- Every business rule row cites the `path:line` that enforces it, and no
+  such row was copied into `rules.md`.
 - Every dependency, consumer, and dynamic reference in a map cites
   `path:line`. Consumers without evidence are `unknown`, and "none found"
   names the terms searched.
