@@ -27,7 +27,7 @@ Requests that fit:
 | One slow SQL query, an N+1, or index review | The chayen-data skill |
 | Bundle size, Core Web Vitals, or mobile app startup | The chayen-frontend skill |
 | Functional, API, or regression tests | The chayen-testing skill |
-| Resilience patterns (timeouts, retries, circuit breakers) as a design | The chayen-architecture skill |
+| Resilience patterns (timeouts, retries, circuit breakers) as a design | The architect skill |
 | Setting up autoscaling, clusters, or cloud resources | The chayen-devops skill |
 | Load or stress testing systems the user does not own or has not authorized | — |
 

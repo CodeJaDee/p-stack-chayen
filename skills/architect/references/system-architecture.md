@@ -1,7 +1,3 @@
----
-name: chayen-architecture
-description: Design, review, and plan software architecture from repository evidence. Compares options with trade-offs, writes ADRs and decision registers, defines module and service boundaries, domain models, data flows, multitenancy, resilience, and fitness tests for dependency rules, and plans phased migrations and staged rollouts. Not for implementing features, writing infrastructure code, or sizing backlog items.
----
 
 # Software architecture and technical planning
 
@@ -168,18 +164,18 @@ If the request does not fit, stop following this skill and continue normally wit
 
 ## References
 
-Reference links resolve from this skill's directory; resolve every project file from the user's working directory, never from the skill's location.
+Reference links resolve from this file's directory; resolve every project file from the user's working directory, never from the skill's location.
 
 | Reference | Load when |
 |---|---|
-| [references/architecture-styles.md](references/architecture-styles.md) | Workflow step 2: recognising the current architecture style from evidence |
-| [references/architecture-review.md](references/architecture-review.md) | Workflow step 3: reviewing an architecture, or adding fitness tests |
-| [references/decision-records.md](references/decision-records.md) | Workflow step 3: comparing options, writing an ADR, keeping a decision register, or recording exceptions and waivers |
-| [references/boundaries-and-domain.md](references/boundaries-and-domain.md) | Workflow step 3: system boundaries, domain modeling, or component design |
-| [references/sequence-and-dataflow.md](references/sequence-and-dataflow.md) | Workflow step 3: sequence or data-flow diagrams |
-| [references/multitenancy.md](references/multitenancy.md) | Workflow step 3: tenant isolation design |
-| [references/resilience.md](references/resilience.md) | Workflow step 3: designing for partial failure, or a multi-region topology |
-| [references/realtime-systems.md](references/realtime-systems.md) | Workflow step 3: designing realtime features (transport, scale-out, reconnection) |
-| [references/migration-strategy.md](references/migration-strategy.md) | Workflow step 3: phased migration between platforms, frameworks, or systems, a strangler replacement, or a modular-monolith split |
-| [references/rollout-planning.md](references/rollout-planning.md) | Workflow step 3: staged rollout of a change to users |
-| [references/architecture-decision-record-template.md](references/architecture-decision-record-template.md) | A Architecture Decision Record is needed and the repository has no existing format; use only relevant fields |
+| [architecture-styles.md](architecture-styles.md) | Workflow step 2: recognising the current architecture style from evidence |
+| [architecture-review.md](architecture-review.md) | Workflow step 3: reviewing an architecture, or adding fitness tests |
+| [decision-records.md](decision-records.md) | Workflow step 3: comparing options, writing an ADR, keeping a decision register, or recording exceptions and waivers |
+| [boundaries-and-domain.md](boundaries-and-domain.md) | Workflow step 3: system boundaries, domain modeling, or component design |
+| [sequence-and-dataflow.md](sequence-and-dataflow.md) | Workflow step 3: sequence or data-flow diagrams |
+| [multitenancy.md](multitenancy.md) | Workflow step 3: tenant isolation design |
+| [resilience.md](resilience.md) | Workflow step 3: designing for partial failure, or a multi-region topology |
+| [realtime-systems.md](realtime-systems.md) | Workflow step 3: designing realtime features (transport, scale-out, reconnection) |
+| [migration-strategy.md](migration-strategy.md) | Workflow step 3: phased migration between platforms, frameworks, or systems, a strangler replacement, or a modular-monolith split |
+| [rollout-planning.md](rollout-planning.md) | Workflow step 3: staged rollout of a change to users |
+| [architecture-decision-record-template.md](architecture-decision-record-template.md) | A Architecture Decision Record is needed and the repository has no existing format; use only relevant fields |

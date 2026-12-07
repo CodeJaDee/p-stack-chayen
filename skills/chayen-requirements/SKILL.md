@@ -29,7 +29,7 @@ Requests that fit:
 | Implementing the feature or changing code | The chayen-implementation, chayen-backend, or chayen-frontend skill |
 | Writing the automated tests for agreed criteria | The chayen-testing skill |
 | Understanding how a repository is organized | The chayen-repository skill |
-| Choosing an architecture, framework, or database | The chayen-architecture skill |
+| Choosing an architecture, framework, or database | The architect skill |
 | Delivery dates, sprint commitments, or staffing plans | Answer directly |
 | Interpreting laws or regulations (GDPR, PCI DSS) as legal advice | Answer directly, noting it is not legal advice |
 

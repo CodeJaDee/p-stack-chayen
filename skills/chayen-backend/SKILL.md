@@ -31,7 +31,7 @@ Requests that fit:
 | Only writing or fixing tests | The chayen-testing skill |
 | Schema design, query or index tuning, data migrations, backfills, ETL, retention, or restore drills | The chayen-data skill |
 | A security review | The chayen-security skill |
-| Choosing a broker, splitting services, or tenancy design | The chayen-architecture skill |
+| Choosing a broker, splitting services, or tenancy design | The architect skill |
 | Infrastructure-only work: Kubernetes, Terraform, CI pipelines, observability setup | The chayen-devops skill |
 | Backends in Java, Go, Rust, PHP, Ruby, or other stacks not listed in the description | Not covered here |
 

@@ -25,7 +25,7 @@ Requests that fit:
 |---|---|
 | Blog posts, landing pages, marketing copy, UI microcopy, general prose polish | The unslop skill |
 | README, onboarding guide, API reference, pull request text or release notes checked against the repository | The technical-writing skill |
-| Deciding or comparing architectures, ADRs, module boundaries, with no document deliverable | The chayen-architecture skill |
+| Deciding or comparing architectures, ADRs, module boundaries, with no document deliverable | The architect skill |
 | Provisioning or fixing pipelines, Terraform, Dockerfiles, Kubernetes, runbooks | The chayen-devops skill |
 | Reviewing source code or configuration for vulnerabilities | The chayen-security skill |
 | Writing requirements, user stories or acceptance criteria | The chayen-requirements skill |
@@ -105,7 +105,7 @@ deliverable. Technical analysis stays with its owner:
 |---|---|
 | Natural writing quality of general prose | unslop |
 | Checking README, API and engineering docs against repository facts | technical-writing |
-| Architecture analysis and design decisions | chayen-architecture |
+| Architecture analysis and design decisions | architect |
 | Infrastructure, deployment and operations engineering | chayen-devops |
 | Security analysis | chayen-security |
 | Requirements analysis and traceability to code | chayen-requirements |

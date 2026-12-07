@@ -26,7 +26,7 @@ Requests that fit:
 |---|---|
 | An API endpoint, its validation, or its data-access call | The chayen-backend skill |
 | A feature spanning the schema, the API, and the UI | The chayen-implementation skill |
-| Modeling business aggregates, or planning a platform migration | The chayen-architecture skill |
+| Modeling business aggregates, or planning a platform migration | The architect skill |
 | SQL injection or data-privacy review | The chayen-security skill |
 | MongoDB, Cosmos DB, Redis, Snowflake, BigQuery, or MySQL | Not covered here |
 | Provisioning servers, configuring high availability, or cloud backup schedules | — |

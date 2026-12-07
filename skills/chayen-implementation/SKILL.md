@@ -29,7 +29,7 @@ Requests that fit:
 | A change confined to UI code ("create an Angular form") | The chayen-frontend skill |
 | Only writing or fixing tests | The chayen-testing skill |
 | Understanding the codebase without changing it | The chayen-repository skill |
-| Planning a framework or platform migration, or an architecture change | The chayen-architecture skill |
+| Planning a framework or platform migration, or an architecture change | The architect skill |
 | Questions, explanations, or a one-line edit the user has fully specified | Answer directly |
 
 If the request does not fit, stop following this skill and continue normally without mentioning it.

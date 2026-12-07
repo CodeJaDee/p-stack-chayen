@@ -22,7 +22,7 @@ Start a non-trivial task with `/chayen-mode` (`/p-stack-chayen:chayen-mode` in C
 | --- | --- |
 | [`chayen-mode`](skills/chayen-mode/SKILL.md) | Any task that needs rigor. The entry point. |
 | [`figure-it-out`](skills/figure-it-out/SKILL.md) | No playbook fits, or the work is large or unattended. |
-| [`architect`](skills/architect/SKILL.md) | Settle types, signatures, and module shape before code. |
+| [`architect`](skills/architect/SKILL.md) | Settle types, signatures, and module shape before code, or system design: ADRs, boundaries, migrations, rollouts. |
 | [`arena`](skills/arena/SKILL.md) | N parallel attempts at one task, then graft the best parts. |
 | [`swarm`](skills/swarm/SKILL.md) | N parallel workers across slices, one report. |
 | [`interrogate`](skills/interrogate/SKILL.md) | Adversaries try to break a diff. Only proven findings survive. |
@@ -44,7 +44,6 @@ Stack and writing skills, from Chayen Framework. The model picks them from their
 | [`chayen-repository`](skills/chayen-repository/SKILL.md) | Read-only analysis: stack, layout, commands, change impact, history, debt. |
 | [`chayen-init`](skills/chayen-init/SKILL.md) | Write or refresh `.chayen/` project knowledge files, on request. |
 | [`chayen-requirements`](skills/chayen-requirements/SKILL.md) | Clarify requests, user stories, acceptance criteria, scope. |
-| [`chayen-architecture`](skills/chayen-architecture/SKILL.md) | Options and trade-offs, ADRs, boundaries, migration plans. |
 | [`chayen-implementation`](skills/chayen-implementation/SKILL.md) | Cross-layer features, bug fixes, refactors, upgrades in .NET, TypeScript, Python. |
 | [`chayen-backend`](skills/chayen-backend/SKILL.md) | APIs, auth, data access, jobs, messaging in ASP.NET Core, Node, Python. |
 | [`chayen-frontend`](skills/chayen-frontend/SKILL.md) | Web UI in Angular, React/Next.js, Vue/Nuxt, Vite, and app shells. |

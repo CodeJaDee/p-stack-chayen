@@ -32,7 +32,7 @@ Requests that fit:
 | Leaked secret response, or SBOM and licences | The chayen-security skill |
 | Database restore drills, migrations, or retention | The chayen-data skill |
 | Load tests, profiling, capacity, or cost-performance | The chayen-performance skill |
-| Resilience patterns or rollout strategy as architecture | The chayen-architecture skill |
+| Resilience patterns or rollout strategy as architecture | The architect skill |
 | Clicking through a cloud console, or operating systems the user does not own | — |
 
 If the request does not fit, stop following this skill and continue normally without mentioning it.

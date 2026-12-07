@@ -23,7 +23,7 @@ Requests that fit:
 |---|---|
 | Understanding the codebase without writing documentation | The chayen-repository skill |
 | Reviewing a pull request for security vulnerabilities | The chayen-security skill |
-| Architecture decisions and ADRs (deciding, not describing) | The chayen-architecture skill |
+| Architecture decisions and ADRs (deciding, not describing) | The architect skill |
 | Writing requirements or user stories | The chayen-requirements skill |
 | Runbooks and postmortems | The chayen-devops skill |
 | End-user help, marketing copy, or general git concepts with no repository | Answer directly |
