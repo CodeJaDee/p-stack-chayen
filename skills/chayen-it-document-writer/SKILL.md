@@ -23,7 +23,7 @@ Requests that fit:
 
 | Request | Better fit |
 |---|---|
-| Blog posts, landing pages, marketing copy, UI microcopy, general prose polish | The chayen-humanizer-en skill |
+| Blog posts, landing pages, marketing copy, UI microcopy, general prose polish | The unslop skill |
 | README, onboarding guide, API reference, pull request text or release notes checked against the repository | The chayen-documentation skill |
 | Deciding or comparing architectures, ADRs, module boundaries, with no document deliverable | The chayen-architecture skill |
 | Provisioning or fixing pipelines, Terraform, Dockerfiles, Kubernetes, runbooks | The chayen-devops skill |
@@ -103,7 +103,7 @@ deliverable. Technical analysis stays with its owner:
 
 | Question | Owner |
 |---|---|
-| Natural writing quality of general prose | chayen-humanizer-en |
+| Natural writing quality of general prose | unslop |
 | Checking README, API and engineering docs against repository facts | chayen-documentation |
 | Architecture analysis and design decisions | chayen-architecture |
 | Infrastructure, deployment and operations engineering | chayen-devops |

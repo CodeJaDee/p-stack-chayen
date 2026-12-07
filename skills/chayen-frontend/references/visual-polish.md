@@ -158,7 +158,7 @@ after every change.
 | Claims that cannot be checked, such as "Trusted by 10,000+ teams" | Ask the user. Keep it quiet and specific if confirmed, otherwise leave it out, and list it in the report. |
 
 Use only facts already on the page. For longer marketing or article prose,
-hand off to the chayen-humanizer-en or chayen-humanizer-th skill.
+hand off to the unslop or chayen-humanizer-th skill.
 
 ### Components and data display
 

@@ -1,7 +1,3 @@
----
-name: chayen-humanizer-en
-description: Write, audit, or tighten English prose for articles, blogs, READMEs, developer replies, product and marketing copy, landing pages, and UI microcopy, removing stock AI phrasing and filler while keeping facts, identifiers, tone, and spelling variety. Not for non-English output, fiction, checking docs against the repository, or software changes.
----
 
 # English writing and editing
 
@@ -149,16 +145,16 @@ If the request does not fit, stop following this skill and continue normally wit
 
 ## References
 
-Load the protected-content checklist and all three pattern files for every audit, rewrite or new content (workflow steps 2 and 3), plus only the reference the mode needs. Reference links resolve from this skill's directory; resolve every project file from the user's working directory, never from the skill's location.
+Load the protected-content checklist and all three pattern files for every audit, rewrite or new content (workflow steps 2 and 3), plus only the reference the mode needs. Reference links resolve from this file's directory; resolve every project file from the user's working directory, never from the skill's location.
 
 | Reference | Load when |
 |---|---|
-| [references/protected-content.md](references/protected-content.md) | Every run, before judging style (workflow step 2) |
-| [references/patterns-staging-and-rhythm.md](references/patterns-staging-and-rhythm.md) | Every audit, rewrite or new content (workflow step 3) |
-| [references/patterns-inflation-and-claims.md](references/patterns-inflation-and-claims.md) | Every audit, rewrite or new content (workflow step 3) |
-| [references/patterns-format-and-reader.md](references/patterns-format-and-reader.md) | Every audit, rewrite or new content (workflow step 3) |
-| [references/english-conventions.md](references/english-conventions.md) | Choosing the output language, US or UK spelling, punctuation or capitalization conventions, or style guide questions |
-| [references/website-content.md](references/website-content.md) | Editing copy in website or app files, localization files, CMS exports or SEO metadata |
-| [references/content-creation.md](references/content-creation.md) | Writing new English content, or editing developer communication, README prose or announcements |
-| [references/output-formats.md](references/output-formats.md) | Formatting the audit, rewrite, file preview or new content output |
-| [references/upstream-notice.md](references/upstream-notice.md) | Only when the user asks where the writing patterns come from or under what licence they are used |
+| [protected-content.md](protected-content.md) | Every run, before judging style (workflow step 2) |
+| [patterns-staging-and-rhythm.md](patterns-staging-and-rhythm.md) | Every audit, rewrite or new content (workflow step 3) |
+| [patterns-inflation-and-claims.md](patterns-inflation-and-claims.md) | Every audit, rewrite or new content (workflow step 3) |
+| [patterns-format-and-reader.md](patterns-format-and-reader.md) | Every audit, rewrite or new content (workflow step 3) |
+| [english-conventions.md](english-conventions.md) | Choosing the output language, US or UK spelling, punctuation or capitalization conventions, or style guide questions |
+| [website-content.md](website-content.md) | Editing copy in website or app files, localization files, CMS exports or SEO metadata |
+| [content-creation.md](content-creation.md) | Writing new English content, or editing developer communication, README prose or announcements |
+| [output-formats.md](output-formats.md) | Formatting the audit, rewrite, file preview or new content output |
+| [upstream-notice.md](upstream-notice.md) | Only when the user asks where the writing patterns come from or under what licence they are used |

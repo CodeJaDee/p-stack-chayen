@@ -6,7 +6,7 @@ kind: checklist
 Review and write technical English so a reader understands the system
 accurately. The lens covers grammar, register and clarity. It never changes
 a specification. For natural writing of general prose, such as articles and
-marketing copy, the chayen-humanizer-en skill applies; this checklist keeps
+marketing copy, the unslop skill applies; this checklist keeps
 only the principles that matter for technical documents.
 
 ## Protected spans

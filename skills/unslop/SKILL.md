@@ -1,7 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from any writing.
-disable-model-invocation: true
+description: Cut AI tells from any writing, and audit, rewrite, or write English prose for articles, blogs, READMEs, developer replies, product and marketing copy, landing pages, and UI microcopy, keeping facts, identifiers, tone, and spelling variety. Not for Thai output (chayen-humanizer-th), fiction, or checking docs against the repository.
 ---
 
 # Unslop
@@ -38,3 +37,12 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 31. Use the plain word: "use", not "utilize" or "leverage".
 32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
 33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
+
+## Editing text for a reader
+
+To audit, rewrite, or write English prose for someone else (an article, a README, product or marketing copy, a landing page, UI strings, a localization file), follow [references/editing-workflow.md](references/editing-workflow.md). It sets the mode (audit only, rewrite, create, or website edit), protects facts and markup before any style change, and loads the pattern catalogs.
+
+- The numbered rules govern text you write. When the text you edit has an established style of its own, such as a brand voice, a style guide, or a dash convention, match it as the pattern files say.
+- Meaning outranks style. Keep every fact, number, negation, condition, and hedge.
+- Leave text that already reads well alone.
+- Never claim a result is human-written or will pass an AI detector.

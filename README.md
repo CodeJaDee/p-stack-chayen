@@ -31,7 +31,8 @@ Start a non-trivial task with `/chayen-mode` (`/p-stack-chayen:chayen-mode` in C
 | [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md) | Vet a measured number before you report it. |
 | [`show-me-your-work`](skills/show-me-your-work/SKILL.md) | Keep a decision log for long or unattended work. |
 | [`no-comments`](skills/no-comments/SKILL.md) | Strip comments before review, with the Comment Sicko agent. |
-| [`unslop`](skills/unslop/SKILL.md) / [`technical-writing`](skills/technical-writing/SKILL.md) | Clean up prose, or write docs to a standard. |
+| [`unslop`](skills/unslop/SKILL.md) | Cut AI tells from any writing. Audit, rewrite, or write English copy for a reader. |
+| [`technical-writing`](skills/technical-writing/SKILL.md) | Write docs, PR descriptions, and commit messages to a standard. |
 | [`in-your-own-words`](skills/in-your-own-words/SKILL.md) | Play back the goal before starting. |
 | [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md) | TypeScript syntax for the type-system principle. |
 | `principle-*` | 24 one-rule skills that `chayen-mode` indexes. |
@@ -54,10 +55,10 @@ Stack and writing skills, from Chayen Framework. The model picks them from their
 | [`chayen-performance`](skills/chayen-performance/SKILL.md) | Baselines, profiling, load tests, bottlenecks. |
 | [`chayen-devops`](skills/chayen-devops/SKILL.md) | CI/CD, containers, IaC, releases, observability, runbooks. |
 | [`chayen-documentation`](skills/chayen-documentation/SKILL.md) | READMEs, API and architecture docs, PR descriptions, reviews. |
-| [`chayen-humanizer-en`](skills/chayen-humanizer-en/SKILL.md) / [`chayen-humanizer-th`](skills/chayen-humanizer-th/SKILL.md) | English or Thai prose: audit, rewrite, new content. |
+| [`chayen-humanizer-th`](skills/chayen-humanizer-th/SKILL.md) | Thai prose: audit, rewrite, new content, including localization files. |
 | [`chayen-it-document-writer`](skills/chayen-it-document-writer/SKILL.md) / [`chayen-it-document-writer-th`](skills/chayen-it-document-writer-th/SKILL.md) | Technical, Application Design, and Infrastructure Design documents in English or Thai. |
 
-If you have the `chayen@codejadee` plugin installed, uninstall it. Both plugins ship these 18 skills.
+If you have the `chayen@codejadee` plugin installed, uninstall it. Both plugins ship the Chayen skills.
 
 Agents: [`chayen-agent`](agents/chayen-agent.md) runs delegated work during a `chayen-mode` run, and [`comment-sicko`](agents/comment-sicko.md) reviews comments for `no-comments`.
 
