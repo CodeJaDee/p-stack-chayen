@@ -71,9 +71,13 @@ If the request does not fit, stop following this skill and continue normally wit
   - the migration tool, data-access library, and naming conventions;
   - table sizes and write load where performance or locking matters;
   - existing jobs, pipelines, and data checks;
-  - `.chayen/profile.md`, `.chayen/rules.md`, and the unit file in
-    `.chayen/units/` for the code being changed, when present: use them as a
-    map, confirm each fact in the source, and trust the source when the two
+  - `.chayen/profile.md`, `.chayen/rules.md`, `.chayen/conventions.md`,
+    and the unit file in `.chayen/units/` for the code being changed, when
+    present: use them as a map. A file's facts are leads, not facts, when
+    `git diff --name-only <generated_commit> HEAD -- <its evidence paths>`
+    or `git status --porcelain -- <its evidence paths>` prints anything, or
+    when its `generated_commit` is `none` or missing from local history.
+    Confirm each fact in the source, and trust the source when the two
     disagree.
 - **Ask when missing and it matters:** invariants and business rules,
   downtime tolerance, retention periods (never invented), RPO and RTO
