@@ -57,13 +57,13 @@ Claude Code ผูกการติดตั้งไว้กับเลข�
 ช่วยสร้าง project knowledge ของ repo นี้ให้หน่อย
 ```
 
-`chayen-init` จะสำรวจ stack, เวอร์ชัน, คำสั่ง build และ test แล้วเขียนผลลงโฟลเดอร์ `.chayen/` เช่น `profile.md` กับ `rules.md` เสร็จแล้วจะถามก่อนว่าให้เพิ่มบรรทัดที่ชี้มายังไฟล์เหล่านี้ในไฟล์ instruction ของเครื่องมือที่ทีมใช้ไหม เช่น `CLAUDE.md` สำหรับ Claude Code, `AGENTS.md` สำหรับ Codex, Copilot และ Antigravity หรือ `GEMINI.md` สำหรับ Antigravity
+`chayen-init` จะสำรวจ stack, เวอร์ชัน, คำสั่ง build และ test, แบบแผนของโค้ด และกฎธุรกิจที่โค้ดบังคับอยู่ เช่น unique index หรือ guard ที่กันการลงทะเบียนซ้ำ แล้วเขียนผลลงโฟลเดอร์ `.chayen/` เช่น `profile.md`, `conventions.md` และ `rules.md` ทุกข้อมูลอ้างตำแหน่งในโค้ด เสร็จแล้วจะถามก่อนว่าให้เพิ่มบรรทัดที่ชี้มายังไฟล์เหล่านี้ในไฟล์ instruction ของเครื่องมือที่ทีมใช้ไหม เช่น `CLAUDE.md` สำหรับ Claude Code, `AGENTS.md` สำหรับ Codex, Copilot และ Antigravity หรือ `GEMINI.md` สำหรับ Antigravity
 
 ถ้ามี Node ตรวจไฟล์ใน `.chayen/` ได้ด้วย `node <plugin>/skills/chayen-init/scripts/check-knowledge.mjs` ที่ root ของ repo สคริปต์จะบอกไฟล์ที่ header ไม่ครบ ยาวเกินกำหนด หรือข้อมูลอาจเก่าเพราะไฟล์ต้นทางเปลี่ยนไปแล้ว โดยไม่แก้ไฟล์ใดเลย
 
 เมื่อจบงานด้วย `chayen-mode` agent จะบอกว่าไฟล์ความรู้ไฟล์ไหนอาจเก่าเพราะงานนี้ และอาจเสนอเพิ่มข้อควรระวังหรือการตัดสินใจลง `rules.md` เป็น diff ให้คุณอนุมัติก่อน รายละเอียดทั้งหมดอยู่ใน [docs/project-knowledge.md](docs/project-knowledge.md)
 
-session ต่อไป agent จะอ่านไฟล์ชุดนี้ก่อนสำรวจโค้ด จึงไม่ต้องไล่ค้นใหม่ทุกครั้ง
+session ต่อไป agent จะอ่านไฟล์ชุดนี้ก่อนสำรวจโค้ด จึงไม่ต้องไล่ค้นใหม่ทุกครั้ง ก่อนเขียนโค้ดจะอ่านเฉพาะสูตร "Add a new X" ใน `conventions.md` ของสิ่งที่กำลังเพิ่ม และถ้าไฟล์ต้นทางเปลี่ยนไปหลังสร้างไฟล์ความรู้ agent จะยืนยันกับโค้ดจริงก่อนเชื่อ
 
 ขั้นนี้ไม่บังคับ แต่ช่วยให้งานถัดไปเร็วขึ้น
 
@@ -199,6 +199,7 @@ agent จะหยิบ `chayen-humanizer-th` มาใช้
 ## ตั้งค่าเพิ่มเติม
 
 - **อยากให้ทุกคำตอบใช้สไตล์ภาษาไทยและอังกฤษแบบเดียวกันโดยไม่ต้องพิมพ์ `chayen-mode`** ให้เพิ่ม [response style policy](docs/response-style.md) ลงในไฟล์ instruction ของคุณเอง ปลั๊กอินไม่ได้เปิดให้อัตโนมัติ แต่สั่ง `chayen-response-style` ให้ช่วยเพิ่มได้ โดยเลือกภาษาตอบเริ่มต้นเป็นไทยหรืออังกฤษ
+- **แชร์ project knowledge กับทีม** commit โฟลเดอร์ `.chayen/` ไว้ใน repo และ refresh บน branch หลัก เพราะถ้าสอง branch refresh ไฟล์เดียวกันจะ conflict ที่ header ถ้า conflict แล้ว ให้เลือกฝั่งใดฝั่งหนึ่งแล้วสั่ง refresh ใหม่ ไม่ต้องแก้ header เอง ดู [docs/project-knowledge.md](docs/project-knowledge.md)
 - **เลือก model** skill ใช้ model ของ session ปัจจุบัน ถ้าต้องการ model อื่นให้บอกในคำขอ
 - **ขั้นตอนเดียวกันในแต่ละโปรแกรม** [docs/harness.md](docs/harness.md) เทียบให้ดูว่าแต่ละขั้นตอนใช้เครื่องมือตัวไหนใน Claude Code, Codex, Copilot และ Antigravity
 
