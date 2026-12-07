@@ -90,6 +90,10 @@ After you change a source, run `node scripts/build.mjs` and commit the result. `
 - Link to another skill with a relative path, such as `../why/SKILL.md`. Do not use `${CLAUDE_PLUGIN_ROOT}`. The build fails on a relative link that does not resolve.
 - Describe steps in plain words ("spawn a subagent", "ask the user") and add any harness-specific mapping to [`docs/harness.md`](docs/harness.md), not to the skill.
 
+## Security
+
+The scanner results, what ships, and how to report a problem are in [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
