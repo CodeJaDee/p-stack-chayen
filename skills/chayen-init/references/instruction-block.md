@@ -32,13 +32,31 @@ Before planning or changing code in this repository:
 
 ## Placement
 
-- Offer the block for each instruction file the repository already has:
-  `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`. Hosts differ in
-  which of these they read, so a team that uses several hosts needs the block
-  in each file those hosts read.
-- When the repository has none of these files, include the choice of hosts
-  and proposed instruction files in the same end-of-run approval question.
-  Create only the files the user selects and approves.
+Place the block by host, not by whichever files happen to exist. Each host
+reads its own always-applied instruction files, as listed in
+[`../../../docs/harness.md`](../../../docs/harness.md):
+
+| Host | Reads |
+|---|---|
+| Claude Code | `CLAUDE.md` |
+| Codex | `AGENTS.md` |
+| GitHub Copilot | `AGENTS.md` or `.github/copilot-instructions.md` |
+| Antigravity | `AGENTS.md` or `GEMINI.md` |
+
+- Infer the hosts the team uses from the instruction files present:
+  `CLAUDE.md` means Claude Code, `.github/copilot-instructions.md` means
+  Copilot, `GEMINI.md` means Antigravity, and `AGENTS.md` may mean Codex,
+  Copilot, or Antigravity. Put the inferred hosts in the end-of-run approval
+  question so the user can add or remove hosts in the same answer.
+- For each chosen host, pick one file it reads. Prefer a file that already
+  exists. `AGENTS.md` alone covers Codex, Copilot, and Antigravity; Claude
+  Code needs `CLAUDE.md`. Propose the smallest set of files that covers every
+  chosen host, with the diff for each.
+- A host with no existing file it reads gets a proposed new file, created
+  only when the user approves it. A repository with only `AGENTS.md` and a
+  team on Claude Code therefore gets a proposed `CLAUDE.md` block.
+- When the repository has none of these files, ask for the hosts in the same
+  question, and create only the files the user selects and approves.
 - Append the block at the end of the file, separated by a blank line. Never
   reorder, reformat, or rewrite other content.
 

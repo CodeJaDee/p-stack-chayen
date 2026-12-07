@@ -65,7 +65,7 @@ This skill runs only on an explicit request. Mentioning a repository, a profile,
 - **Required:** the mode (initialize, refresh, profile one unit, or
   remove). Ask once if it is unclear.
 - **Discover:**
-  - instruction files: `AGENTS.md`, `CLAUDE.md`,
+  - instruction files: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
     `.github/copilot-instructions.md`, `CONTRIBUTING.md`, `README*`;
   - an existing `.chayen/` directory and the `schema` line of its files;
   - whether git is available (fingerprints and refresh use it);
@@ -127,9 +127,10 @@ arise.
    improvements, and follow-up. Check `git status` against the starting
    state: this run's changes stay under `.chayen/` before pointer approval.
 7. **Offer the pointer block once, at the end.** Show one combined proposal
-   with the diff for each instruction file the team uses, and ask for
-   approval. If none exists, include the choice of hosts and proposed files
-   in this same question. Replace only approved marked blocks or append an
+   with the hosts inferred from the instruction files, the files that cover
+   every host, and the diff for each, and ask for approval. The user can
+   change the hosts in the same answer. If no instruction file exists,
+   include the choice of hosts and proposed files in this same question. Replace only approved marked blocks or append an
    approved new block. Never edit other content. Current blocks need no
    question. The pointer must not require reading `init-report.md`.
 8. **Report in conversation:** link the persisted report and summarize units,
@@ -156,7 +157,8 @@ and delete them only after the user approves that exact list. Keep
   keeps the map in `profile.md`).
 - `.chayen/init-report.md`: generated run report, read when reviewing the
   run, never required on every task.
-- Optionally, the marked pointer block in `AGENTS.md`, `CLAUDE.md`, or
+- Optionally, the marked pointer block in the instruction files that cover
+  the team's hosts: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or
   `.github/copilot-instructions.md`.
 - A run report in conversation.
 
@@ -184,6 +186,13 @@ and delete them only after the user approves that exact list. Keep
 - `git status`, compared with the starting state, shows this run's changes
   only under `.chayen/` before pointer approval, then only there and inside
   approved pointer blocks. Report command side effects outside this scope.
+- With Node available, `node <this skill's folder>/scripts/check-knowledge.mjs`
+  run from the repository root shows no malformed file after every write:
+  headers complete and line budgets kept (exit 1 lists what to fix). It
+  exits 0 when every blob and tree also matches git, and 2 when a file is
+  stale or unconfirmed; right after a write that happens only without git
+  or for evidence with uncommitted changes, which the run report names.
+  Without Node, check the same items by hand and say so.
 - Every initialize, and every refresh that changes knowledge, writes
   `init-report.md` within 120 lines. A refresh right after a write reports
   that the files are up to date and writes nothing.
