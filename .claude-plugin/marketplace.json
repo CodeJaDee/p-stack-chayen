@@ -1,0 +1,17 @@
+{
+  "name": "p-stack-chayen",
+  "owner": {
+    "name": "Code Ja Dee Studio"
+  },
+  "metadata": {
+    "description": "Rigorous agent workflows for Claude Code, Codex, Antigravity, and GitHub Copilot. Write less code, prove it works. Forked from pstack."
+  },
+  "plugins": [
+    {
+      "name": "p-stack-chayen",
+      "source": "./",
+      "description": "Rigorous agent workflows for Claude Code, Codex, Antigravity, and GitHub Copilot. Write less code, prove it works. Forked from pstack.",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "p-stack-chayen",
+  "version": "0.1.0",
+  "description": "Rigorous agent workflows for Claude Code, Codex, Antigravity, and GitHub Copilot. Write less code, prove it works. Forked from pstack.",
+  "author": {
+    "name": "Code Ja Dee Studio"
+  },
+  "homepage": "https://github.com/CodeJaDee/p-stack-chayen",
+  "repository": "https://github.com/CodeJaDee/p-stack-chayen",
+  "license": "MIT",
+  "keywords": [
+    "chayen-mode",
+    "workflow",
+    "principles",
+    "subagents",
+    "review"
+  ]
+}
