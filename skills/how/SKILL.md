@@ -19,3 +19,5 @@ Spawn one read-only general-purpose subagent that explores and explains in one p
 ## 2. Present
 
 Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+
+For a whole-repository profile, technical debt, ownership history, or a legacy assessment, use the **chayen-repository** skill instead.

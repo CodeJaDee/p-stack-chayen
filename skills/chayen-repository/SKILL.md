@@ -33,6 +33,7 @@ Requests that fit:
 | Gathering requirements or writing acceptance criteria for new work | The chayen-requirements skill |
 | Conceptual questions with no repository involved, such as "what does git bisect do?" | Answer directly |
 | Vulnerability or dependency CVE review | The chayen-security skill |
+| Explaining how one subsystem works, or where new code should live | The how skill |
 
 If the request does not fit, stop following this skill and continue normally without mentioning it.
 

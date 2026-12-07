@@ -50,6 +50,7 @@ If the request does not fit, stop following this skill and continue normally wit
 - **Measure like for like:** release builds, warm-up, several runs,
   percentiles rather than averages, the same environment and data, and one
   change at a time.
+- **Vet every number** with the benchmark-checklist skill before you report or act on it.
 - **Fix the dominant cost first.** Optimizing a step that is 5 % of the
   time cannot save more than 5 %.
 - **Safe measurement.** No load, stress, or profiling sessions against

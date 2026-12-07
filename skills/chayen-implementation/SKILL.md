@@ -82,6 +82,8 @@ If the request does not fit, stop following this skill and continue normally wit
 
 ## Workflow
 
+Under `/chayen-mode`, the matching playbook owns the steps, the todo list, and the verification. Use this skill there only for its language and stack references.
+
 For a matching multi-stage task, load only its composite workflow from References.
 For low-risk work, use the direct capability recipe and proportional artifacts.
 No matching workflow => continue normal native behavior.

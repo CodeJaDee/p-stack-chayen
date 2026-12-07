@@ -25,6 +25,9 @@ The remaining triggers live only here:
 - PR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
 - Long or unattended work → **show-me-your-work**.
+- Stack-specific work → read the matching skill for its references, while the playbook keeps the steps: **chayen-backend**, **chayen-frontend**, **chayen-data**, **chayen-testing**, **chayen-security**, **chayen-performance**, **chayen-devops**, **chayen-ai-engineering**, or **chayen-implementation** for C#, TypeScript, and Python detail.
+- Requirements to pin down → **chayen-requirements**. A whole-repository profile, debt, or ownership question → **chayen-repository**. Thai prose → **chayen-humanizer-th**. Technical or design documents → **chayen-it-document-writer** or **chayen-it-document-writer-th**.
+- A repository with a `.chayen/` folder → read its `profile.md` and `rules.md` as a map before you explore, and trust the source where they disagree. Writing or refreshing them → **chayen-init**.
 
 ## Principles
 
