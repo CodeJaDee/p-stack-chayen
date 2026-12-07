@@ -60,10 +60,13 @@ If the request does not fit, stop following this skill and continue normally wit
 - **Discover:** test framework and version, runner command, fixtures and
   helpers, mocking approach, data builders, environment needs (database,
   containers, browsers), CI configuration, and the current baseline result.
-  When `.chayen/profile.md`, `.chayen/rules.md`, and the unit file in
-  `.chayen/units/` for the code under test are present, use them as a map,
-  confirm each fact in the source, and trust the source when the two
-  disagree.
+  When `.chayen/profile.md`, `.chayen/rules.md`, `.chayen/conventions.md`,
+  and the unit file in `.chayen/units/` for the code under test are
+  present, use them as a map. A file's facts are leads, not facts, when
+  `git diff --name-only <generated_commit> HEAD -- <its evidence paths>` or
+  `git status --porcelain -- <its evidence paths>` prints anything, or when
+  its `generated_commit` is `none` or missing from local history. Confirm
+  each fact in the source, and trust the source when the two disagree.
 - **Ask when missing and it matters:** expected behaviour for edge cases,
   whether tests may use containers or external services, and time budgets
   for mutation or fuzz runs.
