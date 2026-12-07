@@ -64,6 +64,23 @@ for (const skill of skills) {
 const agents = existsSync(join(ROOT, "agents")) ? readdirSync(join(ROOT, "agents")).filter((name) => name.endsWith(".md")).map((name) => name.slice(0, -3)) : [];
 for (const agent of agents) checkFields(`agents/${agent}.md`, frontmatter(`agents/${agent}.md`), AGENT_KEYS, agent);
 
+// Every relative Markdown link must resolve, because each harness installs only this folder.
+function markdownFiles(dir) {
+  if (!existsSync(join(ROOT, dir))) return [];
+  return readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((entry) => {
+    const path = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) return entry.name === "node_modules" ? [] : markdownFiles(path);
+    return entry.name.endsWith(".md") ? [path] : [];
+  });
+}
+for (const path of ["README.md", ...markdownFiles("skills"), ...markdownFiles("agents"), ...markdownFiles("docs")]) {
+  for (const [, href] of read(path).matchAll(/\]\(([^)\s]+)\)/g)) {
+    const target = href.replace(/[#?].*/, "");
+    if (!target || /^[a-z][a-z0-9+.-]*:/i.test(target)) continue;
+    if (!existsSync(join(ROOT, dirname(path), target))) problems.push(`${path} links to ${href}, which does not exist`);
+  }
+}
+
 for (const problem of problems) console.log(`FAIL ${problem}`);
 if (problems.length > 0) process.exit(1);
 
