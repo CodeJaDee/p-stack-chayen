@@ -57,7 +57,9 @@ Claude Code ผูกการติดตั้งไว้กับเลข�
 ช่วยสร้าง project knowledge ของ repo นี้ให้หน่อย
 ```
 
-`chayen-init` จะสำรวจ stack, เวอร์ชัน, คำสั่ง build และ test แล้วเขียนผลลงโฟลเดอร์ `.chayen/` เช่น `profile.md` กับ `rules.md` เสร็จแล้วจะถามก่อนว่าให้เพิ่มบรรทัดที่ชี้มายังไฟล์เหล่านี้ใน `AGENTS.md` หรือ `CLAUDE.md` ไหม
+`chayen-init` จะสำรวจ stack, เวอร์ชัน, คำสั่ง build และ test แล้วเขียนผลลงโฟลเดอร์ `.chayen/` เช่น `profile.md` กับ `rules.md` เสร็จแล้วจะถามก่อนว่าให้เพิ่มบรรทัดที่ชี้มายังไฟล์เหล่านี้ในไฟล์ instruction ของเครื่องมือที่ทีมใช้ไหม เช่น `CLAUDE.md` สำหรับ Claude Code, `AGENTS.md` สำหรับ Codex, Copilot และ Antigravity หรือ `GEMINI.md` สำหรับ Antigravity
+
+ถ้ามี Node ตรวจไฟล์ใน `.chayen/` ได้ด้วย `node <plugin>/skills/chayen-init/scripts/check-knowledge.mjs` ที่ root ของ repo สคริปต์จะบอกไฟล์ที่ header ไม่ครบ ยาวเกินกำหนด หรือข้อมูลอาจเก่าเพราะไฟล์ต้นทางเปลี่ยนไปแล้ว โดยไม่แก้ไฟล์ใดเลย
 
 session ต่อไป agent จะอ่านไฟล์ชุดนี้ก่อนสำรวจโค้ด จึงไม่ต้องไล่ค้นใหม่ทุกครั้ง
 

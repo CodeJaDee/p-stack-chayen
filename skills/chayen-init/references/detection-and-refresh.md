@@ -163,7 +163,9 @@ inventory.
    unknown, stop and ask.
 2. Recompute `git hash-object` for every evidence path and
    `git rev-parse HEAD:<folder>` for every evidence folder. Collect the
-   paths and folders that changed or no longer exist.
+   paths and folders that changed or no longer exist. With Node,
+   `scripts/check-knowledge.mjs` from this skill's folder lists them per
+   file.
 3. Repeat the manifest search. A new manifest, workspace member, or
    deployable unit marks its unit as changed.
 4. With no changed paths and no new units, report that the files are up to
@@ -198,6 +200,11 @@ checks, read-only, whether the facts it will use may be stale:
 - `generated_commit: none`, or a commit missing from local history (for
   example in a shallow clone), means freshness cannot be checked: treat
   every fact as unconfirmed.
+
+With Node available, `node <plugin>/skills/chayen-init/scripts/check-knowledge.mjs`
+run from the repository root makes the same checks for every file at once,
+read-only: it prints each stale or unconfirmed file with the reason and
+exits 2, or exits 0 when all files match their evidence.
 
 Stale or unconfirmed facts are leads, not facts: confirm them in the source.
 Offer a refresh; never refresh without an explicit request.
