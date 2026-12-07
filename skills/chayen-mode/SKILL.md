@@ -101,6 +101,10 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.
 
+Reply in the language the user asks for. Otherwise use the locale of the artifact you are writing, then the language of the user's latest message. Keep code, commands, paths, identifiers, and quoted errors exactly as they are.
+
+In Thai, write Thai word order, not translated English. Avoid stacked การ, ความ, ทำการ, and มีการ, the ถูก passive where an active sentence works, and opening sentence after sentence with นอกจากนี้ or อย่างไรก็ตาม. Keep the English technical terms readers know in English, and render each term one way throughout. Keep one voice and never mix ครับ and ค่ะ. To write or edit longer Thai text, run **chayen-humanizer-th**.
+
 ## Playbooks
 
 Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todo list first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
